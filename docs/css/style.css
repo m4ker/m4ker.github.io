@@ -1038,21 +1038,82 @@ a.article-title:hover {
     overflow-x: clip;
   }
   #header {
-    height: auto;
-    padding-bottom: 8px;
+    height: 56px;
+    padding-bottom: 0;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: box;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
   }
   #header-outer {
     height: auto;
+    width: 100%;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: box;
+    display: flex;
+    -webkit-box-align: center;
+    -moz-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
   }
   #header-title {
     position: static;
     height: auto;
-    margin: 20px 20px 4px;
-    text-align: center;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    -webkit-box-flex: 1;
+    -moz-box-flex: 1;
+    box-flex: 1;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    min-width: 0;
+  }
+  #logo {
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
   }
   #subtitle-wrap {
-    margin-top: 6px;
-    line-height: 1.6;
+    display: none;
+  }
+  #header-inner {
+    width: auto;
+    margin: 0;
+    -webkit-box-flex: 0;
+    -moz-box-flex: 0;
+    box-flex: 0;
+    -webkit-flex: none;
+    -ms-flex: none;
+    flex: none;
+  }
+  #main-nav {
+    float: none;
+    margin: 0;
+  }
+  .main-nav-link {
+    display: none;
+  }
+  #main-nav-toggle {
+    display: block;
+    padding-right: 0;
   }
   .article-entry table {
     width: auto;
@@ -1661,6 +1722,13 @@ body.bg3 #footer {
     background: rgba(13,28,48,0.82);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+  }
+}
+@media (max-width: 767px) {
+  body.bg1,
+  body.bg2,
+  body.bg3 {
+    background-image: none;
   }
 }
 @media screen and (min-width: 768px) {

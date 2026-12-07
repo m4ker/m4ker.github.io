@@ -39,3 +39,8 @@ body.bg1, body.bg2, body.bg3
       background: rgba(13,28,48,0.82)
       -webkit-backdrop-filter: blur(12px)
       backdrop-filter: blur(12px)
+
+/* 移动端不显示背景图：background-attachment:fixed 在移动端失效，图片错位成脏块，纯色更干净 */
+@media (max-width: 767px)
+  body.bg1, body.bg2, body.bg3
+    background-image: none
