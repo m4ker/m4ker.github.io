@@ -54,12 +54,11 @@
     } else {
       var html = [
         '<div id="' + id + '" class="article-share-box">',
-          '<input class="article-share-input" value="' + url + '">',
+          '<input class="article-share-input" value="' + url + '" readonly>',
           '<div class="article-share-links">',
-            '<a href="https://twitter.com/intent/tweet?url=' + encodedUrl + '" class="article-share-twitter" target="_blank" title="Twitter"></a>',
-            '<a href="https://www.facebook.com/sharer.php?u=' + encodedUrl + '" class="article-share-facebook" target="_blank" title="Facebook"></a>',
-            '<a href="http://pinterest.com/pin/create/button/?url=' + encodedUrl + '" class="article-share-pinterest" target="_blank" title="Pinterest"></a>',
-            '<a href="https://plus.google.com/share?url=' + encodedUrl + '" class="article-share-google" target="_blank" title="Google+"></a>',
+            '<a href="https://service.weibo.com/share/share.php?url=' + encodedUrl + '&title=' + encodeURIComponent(document.title) + '" class="article-share-weibo" target="_blank" rel="noopener">微博</a>',
+            '<a href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=' + encodedUrl + '&title=' + encodeURIComponent(document.title) + '" class="article-share-qzone" target="_blank" rel="noopener">QQ空间</a>',
+            '<span class="article-share-wechat"><img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=' + encodedUrl + '" alt="微信扫码分享"><em>微信扫码</em></span>',
           '</div>',
         '</div>'
       ].join('');
