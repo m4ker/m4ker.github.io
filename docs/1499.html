@@ -35,13 +35,31 @@
   <!--
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   -->
-  
-<link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-regular.css">
-
-  
-<link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-bold.css">
-
-  <link rel="stylesheet" href="/css/style.css?v=1796641841502">
+  <!-- 字体延迟加载：页面功能就绪（浏览器空闲）后再下载中文字体，避免 1~2MB 字体抢占首屏带宽；下载完由 font-display:swap 平滑切换 -->
+  <script>
+    (function () {
+      var fontUrls = [
+        "/fonts/wenkai/lxgwwenkailite-regular.css",
+        "/fonts/wenkai/lxgwwenkailite-bold.css"
+      ];
+      function loadFonts() {
+        fontUrls.forEach(function (href) {
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = href;
+          document.head.appendChild(link);
+        });
+      }
+      if (window.requestIdleCallback) {
+        requestIdleCallback(loadFonts, { timeout: 3000 });
+      } else if (window.addEventListener) {
+        window.addEventListener('load', loadFonts);
+      } else {
+        setTimeout(loadFonts, 2000);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css?v=1796646807928">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -276,7 +294,7 @@
 
 
 
-<script src="/js/script.js?v=1796641841502"></script>
+<script src="/js/script.js?v=1796646807928"></script>
 
   </div>
 </body>
