@@ -2,7 +2,25 @@
   <div class="widget-wrap">
     <h3 class="widget-title">内容分类</h3>
     <div class="widget">
-      <%- list_categories() %>
+      <%
+        // 固定展示顺序；未列出的新分类按篇数降序排在后面
+        var ORDER = ['故事', '投资', '旅行', '维权', '技术'];
+        var cats = site.categories.toArray ? site.categories.toArray() : Array.prototype.slice.call(site.categories);
+        cats.sort(function (a, b) {
+          var ia = ORDER.indexOf(a.name), ib = ORDER.indexOf(b.name);
+          if (ia === -1) ia = 1000;
+          if (ib === -1) ib = 1000;
+          return ia - ib || (b.length - a.length);
+        });
+      %>
+      <ul class="category-list">
+        <% cats.forEach(function (cat) { %>
+          <li class="category-list-item">
+            <a class="category-list-link" href="<%- url_for(cat.path) %>"><%- cat.name %></a>
+            <span class="category-list-count"><%- cat.length %></span>
+          </li>
+        <% }); %>
+      </ul>
     </div>
   </div>
 <% } %>
