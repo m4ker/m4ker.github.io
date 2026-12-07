@@ -30,6 +30,7 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - google577d8fbac197c097.html
+  - baidu_verify_pq1EvCWxev.html
 
 # Writing
 new_post_name: :title.md # File name of new posts
