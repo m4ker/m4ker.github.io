@@ -1,6 +1,11 @@
 # Header
 menu:
   首页: /
+  故事: /categories/故事/
+  技术: /categories/技术/
+  旅行: /categories/旅行/
+  维权: /categories/维权/
+  投资: /categories/投资/
   归档: /archives
   大事纪: /history
 rss: /atom.xml
