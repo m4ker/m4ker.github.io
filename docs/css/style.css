@@ -1033,9 +1033,38 @@ a.article-title:hover {
 .table-scroll table {
   margin: 0;
 }
-@media screen and (max-width: 479px) {
-  .table-scroll table {
-    min-width: 520px;
+@media (max-width: 767px) {
+  html {
+    overflow-x: clip;
+  }
+  #header {
+    height: auto;
+    padding-bottom: 8px;
+  }
+  #header-outer {
+    height: auto;
+  }
+  #header-title {
+    position: static;
+    height: auto;
+    margin: 20px 20px 4px;
+    text-align: center;
+  }
+  #subtitle-wrap {
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .article-entry table {
+    width: auto;
+    max-width: 100%;
+    font-size: 0.84em;
+    line-height: 1.5;
+  }
+  .article-entry th,
+  .article-entry td {
+    padding: 6px 8px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 }
 #comments {

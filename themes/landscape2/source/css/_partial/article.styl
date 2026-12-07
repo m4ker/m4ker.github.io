@@ -452,9 +452,36 @@ $article-gallery-ctrl
   table
     margin: 0
 
-@media mq-mobile
-  .table-scroll table
-    min-width: 520px
+/* （旧 mq-mobile 强制 table min-width:520px 已移除——改为内容自适应宽度，见下） */
+
+/* ---------- 移动端表格：宽度贴合内容，不再撑破卡片/横滑露出背景 ---------- */
+@media (max-width: 767px)
+  html
+    overflow-x: clip
+  /* 头部标题块原是 absolute 收缩单行，长副标题会撑破屏幕 → 移动端转静态换行 */
+  #header
+    height: auto
+    padding-bottom: 8px
+  #header-outer
+    height: auto
+  #header-title
+    position: static
+    height: auto
+    margin: 20px 20px 4px
+    text-align: center
+  #subtitle-wrap
+    margin-top: 6px
+    line-height: 1.6
+  .article-entry
+    table
+      width: auto
+      max-width: 100%
+      font-size: 0.84em
+      line-height: 1.5
+    th, td
+      padding: 6px 8px
+      word-break: break-word
+      overflow-wrap: anywhere
 
 /* 文首说明行 */
 /* ---------- Waline 评论区（挂在文章卡下方，同款白卡） ---------- */
