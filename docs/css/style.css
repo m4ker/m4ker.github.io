@@ -1504,6 +1504,22 @@ pre .javascript .function {
     height: 100%;
     background: #0c1c31;
     border-right: 1px solid #fff;
+/* 背景透明化后 #wrap 不再遮住抽屉，必须用 transform 把抽屉默认推到视口外 */
+    z-index: 2;
+    -webkit-transform: translateX(100%);
+    -moz-transform: translateX(100%);
+    -ms-transform: translateX(100%);
+    transform: translateX(100%);
+    -webkit-transition: -webkit-transform 0.2s ease-out;
+    -moz-transition: -moz-transform 0.2s ease-out;
+    -ms-transition: -ms-transform 0.2s ease-out;
+    transition: transform 0.2s ease-out;
+  }
+  .mobile-nav-on #mobile-nav {
+    -webkit-transform: translateX(0);
+    -moz-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
   }
 }
 @media screen and (max-width: 479px) {

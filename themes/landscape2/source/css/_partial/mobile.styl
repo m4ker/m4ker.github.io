@@ -12,6 +12,13 @@
     height: 100%
     background: color-mobile-nav-background
     border-right: 1px solid #fff
+    /* 背景透明化后 #wrap 不再遮住抽屉，必须用 transform 把抽屉默认推到视口外 */
+    z-index: 2
+    transform: translateX(100%)
+    transition: transform 0.2s ease-out
+  .mobile-nav-on
+    #mobile-nav
+      transform: translateX(0)
 
 @media mq-mobile
   .mobile-nav-link
