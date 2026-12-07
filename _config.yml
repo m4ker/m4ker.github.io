@@ -87,7 +87,7 @@ plugins:
   hexo-generator-sitemap
 
 ## Themes: http://hexo.io/themes/
-theme: landscape2
+theme: blues
 #theme: landscape
 #theme: simplest
 #theme: simplest

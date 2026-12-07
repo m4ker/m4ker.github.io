@@ -1,0 +1,11 @@
+<footer id="footer">
+  <% if (theme.sidebar === 'bottom'){ %>
+    <%- partial('_partial/sidebar') %>
+  <% } %>
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      <div class="footer-line">&copy; 2006&ndash;<%= date(new Date(), 'YYYY') %> <%= config.author || config.title %>. All rights reserved.</div>
+      <div class="footer-line footer-sub">本站始于 2006 · 由 Hexo 构建 · Hermes Agent 协助维护 · <a href="http://beian.miit.gov.cn/" target="_blank">吉ICP备13000316号-4</a></div>
+    </div>
+  </div>
+</footer>
