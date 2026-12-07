@@ -1625,7 +1625,8 @@ pre .javascript .function {
   .outer {
     padding: 0 16px;
   }
-  .article-inner {
+  .article-inner,
+  .waline-box {
     padding: 16px 16px 12px;
   }
   .article-entry {
