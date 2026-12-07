@@ -135,4 +135,65 @@
 
     $container.removeClass('mobile-nav-on');
   });
+
+  // Wrap content tables for horizontal scrolling on small screens
+  $('.article-entry table').each(function(){
+    var $t = $(this);
+    if (!$t.parent().hasClass('table-scroll')){
+      $t.wrap('<div class="table-scroll"></div>');
+    }
+  });
+
+  // Site search: hexo's search_form hardwires google — reroute to bing
+  var $sf = $('.search-form');
+  if ($sf.length){
+    $sf.attr('action', 'https://www.bing.com/search').attr('target', '_blank');
+    $sf.find('input[name="sitesearch"]').remove();
+    $sf.on('submit', function(){
+      var $q = $sf.find('input[name="q"]');
+      if ($q.val()){
+        $q.val($q.val() + ' site:' + window.location.hostname);
+      }
+    });
+  }
+
+  // Sidebar social: tap-to-toggle QR popup (touch devices have no hover)
+  $('#social-links').on('click', '.social-wechat', function(e){
+    e.preventDefault();
+    $(this).toggleClass('on');
+  });
+
+  // Random author-photo background on <body>, stable within a browsing session
+  var bgs = ['bg1', 'bg2', 'bg3'], pick = null;
+  try { pick = sessionStorage.getItem('site-bg'); } catch (e) {}
+  if (!pick || bgs.indexOf(pick) < 0){
+    pick = bgs[Math.floor(Math.random() * bgs.length)];
+    try { sessionStorage.setItem('site-bg', pick); } catch (e) {}
+  }
+  $('body').addClass(pick);
+
+  // Make #sidebar as tall as #main so the sticky 关注 widget can pin
+  // for the whole article (float columns otherwise only span their own content)
+  function stretchSidebar(){
+    var $m = $('#main'), $s = $('#sidebar');
+    if ($m.length && $s.length && window.innerWidth >= 1024){
+      $s.css('min-height', $m.outerHeight(true) + 'px');
+    } else {
+      $s.css('min-height', '');
+    }
+  }
+  stretchSidebar();
+  $(window).on('resize', stretchSidebar);
+
+  // Subtitle fade-out on scroll (back in when near top); toggles body.scrolled
+  var $win = $(window), $body = $('body'), scrolled = false;
+  function onScroll(){
+    var s = $win.scrollTop() > 80;
+    if (s !== scrolled){
+      scrolled = s;
+      $body.toggleClass('scrolled', s);
+    }
+  }
+  $win.on('scroll', onScroll);
+  onScroll();
 })(jQuery);

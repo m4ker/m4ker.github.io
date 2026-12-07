@@ -1,0 +1,154 @@
+#header
+  height: banner-height
+  position: relative
+  background: color-background
+  border-bottom: 1px solid rgba(255,255,255,0.07)
+  transition: height 0.25s cubic-bezier(0.4, 0, 0.2, 1)
+  /*
+  border-bottom: 1px solid color-border
+  &:before, &:after
+    content: ""
+    position: absolute
+    left: 0
+    right: 0
+    height: 40px
+  &:before
+    top: 0
+    background: linear-gradient(rgba(0, 0, 0, 0.2), transparent)
+  &:after
+    bottom: 0
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.2))
+    */
+
+#header-outer
+  height: 100%
+  position: relative
+
+#header-inner
+  position: relative
+  overflow: hidden
+
+#header-title
+  text-align: left
+  height: logo-size
+  position: absolute
+  //top: 50%
+  top: 32px
+  left: 20px
+  //margin-top: logo-size * -0.5
+
+$logo-text
+  text-decoration: none
+  color: #dfe6ef
+  font-weight: 300
+  //text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3)
+
+#logo
+  @extend $logo-text
+  font-size: logo-size
+  line-height: logo-size
+  font-weight: 600
+  letter-spacing: 0.5px
+  color: #eef2f8
+  font-family: font-ui
+  /* styl 坑：font-size/line-height 是 stylus 变量，transition 属性名需 unquote 防替换 */
+  transition: unquote("font-size 0.22s cubic-bezier(0.4, 0, 0.2, 1), line-height 0.22s cubic-bezier(0.4, 0, 0.2, 1)")
+
+#subtitle
+  @extend $logo-text
+  font-size: subtitle-size
+  line-height: subtitle-size
+  letter-spacing: 1px
+
+/* 副标题双向立即（无过渡）：滚动即刻消失，回顶即刻出现 */
+body.scrolled
+  #subtitle-wrap
+    margin-top: 0
+    #subtitle
+      font-size: 0
+      line-height: 0
+
+#subtitle-wrap
+  margin-top: 8px
+
+#main-nav
+  float: right
+  margin-left: -15px
+
+$nav-link
+  float: left
+  color: #c3cfdf
+  opacity: 0.85
+  text-decoration: none
+  transition: opacity 0.2s
+  display: block
+  padding: 32px 15px 0
+  font-family: font-ui
+  font-size: 14px
+  line-height: logo-size
+  &:hover
+    opacity: 1
+    color: #fff
+
+.nav-icon
+  @extend $nav-link
+  font-family: font-icon
+  text-align: center
+  font-size: font-size
+  width: font-size
+  height: font-size
+  padding: 20px 15px
+  position: relative
+  cursor: pointer
+
+.main-nav-link
+  @extend $nav-link
+  font-weight: 300
+  letter-spacing: 1px
+  @media mq-mobile
+    display: none
+
+#main-nav-toggle
+  display: none
+  &:before
+    content: "\f0c9"
+  @media mq-mobile
+    padding-right: 0
+    display: block
+
+#sub-nav
+  float: right
+  margin-right: -15px
+
+/* ---------- 大宽屏：头部吸顶悬浮 ---------- */
+@media (min-width: 1024px)
+  html
+    scroll-padding-top: 88px
+  #header
+    position: fixed
+    top: 0
+    left: 0
+    right: 0
+    z-index: 100
+    height: 72px
+    background: rgba(13,28,48,0.82)
+    -webkit-backdrop-filter: blur(10px)
+    backdrop-filter: blur(10px)
+    border-bottom: 1px solid rgba(255,255,255,0.08)
+    box-shadow: 0 2px 14px rgba(0,0,0,0.35)
+  body
+    padding-top: 72px
+  #header-title
+    top: 14px
+  .main-nav-link
+    padding-top: 14px
+  /* 滚动后：副标题立即消失；顶栏收缩到紧贴内容（菜单/站名垂直位置完全不动，杜绝跳位）。
+     内容视觉带 = padding-top 14 + 行高 21 = 14..35 → 栏高 49 时上下边距同为 14px */
+  body.scrolled
+    #header
+      height: 49px
+    #logo
+      font-size: 14px
+      line-height: 21px
+      font-weight: 300
+      letter-spacing: 1px

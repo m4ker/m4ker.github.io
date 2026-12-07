@@ -1,0 +1,65 @@
+// Config
+support-for-ie = false
+vendor-prefixes = webkit moz ms official
+
+// Colors
+color-default = #3f4650
+color-grey = #8a919d
+color-border = #e4e7ec
+color-link = #2f54eb
+color-accent = #c0492b
+color-background = #10233d
+color-sidebar-text = #6b7480
+color-widget-background = #fff
+color-widget-border = #e4e7ec
+color-footer-background = #10233d
+color-mobile-nav-background = #0c1c31
+color-twitter = #00aced
+color-facebook = #3b5998
+color-pinterest = #cb2027
+color-google = #dd4b39
+card-shadow = 0 6px 24px rgba(3,9,20,0.5)
+
+// Fonts
+// 正文：霞鹜文楷（自托管、unicode-range 分片按需加载）——有书法味的现代楷体，
+// 中文博客的顶级观感；UI/元信息用无衬线，层级分明。
+font-serif = "LXGW WenKai Lite", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", serif
+font-sans = "LXGW WenKai Lite", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", serif
+font-ui = "LXGW WenKai Lite", "LXGW WenKai", "PingFang SC", "Microsoft YaHei", serif
+font-mono = ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "JetBrains Mono", monospace
+font-icon = FontAwesome
+font-icon-path = "fonts/fontawesome-webfont"
+font-icon-version = "4.0.3"
+font-size = 16px
+line-height = 2em          /* 32px = 8pt grid 的 4 格，全文一条基线网格 */
+line-height-title = 1.5em
+
+// Header
+logo-size = 21px;
+subtitle-size = 13px
+banner-height = 96px
+//banner-url = "images/banner.jpg"
+
+sidebar = hexo-config("sidebar")
+
+// Layout
+block-margin = 32px
+article-padding = 32px
+mobile-nav-width = 280px
+main-column = 9
+sidebar-column = 3
+
+if sidebar and sidebar isnt bottom
+  _sidebar-column = sidebar-column
+else
+  _sidebar-column = 0
+
+// Grids
+column-width = 70px
+gutter-width = 20px
+columns = main-column + _sidebar-column
+
+// Media queries
+mq-mobile = "screen and (max-width: 479px)"
+mq-tablet = "screen and (min-width: 480px) and (max-width: 767px)"
+mq-normal = "screen and (min-width: 768px)"

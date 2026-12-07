@@ -1,0 +1,147 @@
+#sidebar
+  @media mq-normal
+    column(sidebar-column)
+
+.widget-wrap
+  @extend $block
+  margin: 32px 0 0
+  padding: 8px 16px 16px
+
+.widget-title
+  @extend $block-caption
+  font-size: 0.9em
+  margin: 16px 0 12px
+  padding-bottom: 12px
+  border-bottom: 1px solid color-border
+
+.widget
+  color: color-sidebar-text
+  a
+    color: color-default
+    text-decoration: none
+    &:hover
+      color: color-link
+  ul, ol, dl
+    ul, ol, dl
+      margin-left: 15px
+      list-style: disc
+  ul, ol
+    list-style: none
+    margin: 0
+    padding: 0
+    li
+      padding: 6px 2px
+      border-bottom: 1px dashed #ecf0f4
+      line-height: 1.5
+      &:last-child
+        border-bottom: none
+
+/* ---------- 关注我（社交圆钮） ---------- */
+/* 大宽屏：搜索框 + 关注我 打包成一个悬浮单元，下拉后整体钉在吸顶头部下方。
+   自然位=72+32=104（与正文卡片顶对齐）；吸顶位=40+32=72（顶栏收起后 49px，留 23px 呼吸）。
+   滚到侧栏轨道末端自动解除 */
+@media (min-width: 1024px)
+  .sidebar-top
+    position: -webkit-sticky
+    position: sticky
+    top: 40px
+    padding-top: 32px
+    z-index: 10
+  .sidebar-top #search-form-wrap
+    margin-top: 0
+  .sidebar-top .social-widget
+    margin-top: 24px
+    margin-bottom: 32px
+
+.socials
+  display: flex
+  justify-content: center
+  align-items: center
+  gap: 12px
+  padding: 8px 0 4px
+
+/* 品牌彩色圆钮：字形用各平台官方色（内联 style 注入 currentColor）。
+   注意：stylus 不吃 color-mix(in …)（in 是其关键字），悬停色按品牌逐个写死 */
+.social-item
+  position: relative
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 40px
+  height: 40px
+  border-radius: 50%
+  border: 1px solid rgba(16,35,61,0.16)
+  background: #fff
+  cursor: pointer
+  text-decoration: none
+  transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease
+  .social-glyph
+    display: block
+    width: 19px
+    height: 19px
+  &:hover, &:focus
+    transform: translateY(-2px)
+    box-shadow: 0 4px 12px rgba(16,35,61,0.12)
+    outline: none
+
+/* 视觉重量调平（bbox 实测后定）：字标加宽、X 收紧、信封略放大 */
+.social-wechat .social-glyph
+  width: 19px
+  height: 16.6px
+.social-xiaohongshu .social-glyph
+  width: 26px
+  height: 11.7px
+.social-twitter .social-glyph
+  width: 17px
+  height: 17px
+.social-email .social-glyph
+  width: 20px
+  height: 15.8px
+
+.social-wechat:hover, .social-wechat:focus
+  border-color: rgba(7,193,96,0.55)
+  background: rgba(7,193,96,0.08)
+.social-xiaohongshu:hover, .social-xiaohongshu:focus
+  border-color: rgba(255,36,66,0.55)
+  background: rgba(255,36,66,0.08)
+.social-twitter:hover, .social-twitter:focus
+  border-color: rgba(0,0,0,0.55)
+  background: rgba(0,0,0,0.05)
+.social-email:hover, .social-email:focus
+  border-color: rgba(234,67,53,0.55)
+  background: rgba(234,67,53,0.08)
+
+/* 二维码弹窗：侧边栏顶部，向下展开 */
+.social-tip
+  position: absolute
+  top: 54px
+  left: 50%
+  transform: translateX(-50%) translateY(-6px) scale(0.92)
+  opacity: 0
+  pointer-events: none
+  transition: opacity .18s ease, transform .18s ease
+  background: #fff
+  border: 1px solid color-border
+  border-radius: 8px
+  padding: 12px 12px 10px
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12)
+  width: 168px
+  text-align: center
+  z-index: 30
+  img
+    width: 144px
+    height: 144px
+    display: block
+    margin: 0 auto
+  .social-tip-text
+    display: block
+    font-size: 12px
+    font-family: font-ui
+    color: #8a919d
+    margin-top: 8px
+    line-height: 1.4
+
+.social-item:hover .social-tip,
+.social-item.on .social-tip
+  opacity: 1
+  transform: translateX(-50%) translateY(0) scale(1)

@@ -1,0 +1,16 @@
+<aside id="sidebar"<% if (theme.sidebar === 'bottom'){ %> class="outer"<% } %>>
+  <div class="sidebar-top">
+  <div id="search-form-wrap">
+    <%- search_form({text: '搜索本站', button: '&#xF002;'}) %>
+  </div>
+  <% if (theme.social && theme.social.length){ %>
+  <div class="widget-wrap social-widget">
+    <h3 class="widget-title">关注我</h3>
+    <%- partial('_partial/social-icons') %>
+  </div>
+  <% } %>
+  </div>
+  <% theme.widgets.forEach(function(widget){ %>
+    <%- partial('_widget/' + widget) %>
+  <% }) %>
+</aside>

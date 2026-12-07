@@ -1,0 +1,48 @@
+# Header
+menu:
+  首页: /
+  归档: /archives
+  大事纪: /history
+rss: /atom.xml
+
+# Content
+excerpt_link: 继续阅读
+fancybox: true
+
+# 社交链接（页脚圆形头像，公众号悬停出二维码）
+social:
+  - name: wechat
+    icon: wechat
+    title: 公众号
+    qr: /images/social/wechat-qr.png
+    tip: 扫码关注「老王爱科技」
+  - name: xiaohongshu
+    icon: xiaohongshu
+    title: 小红书
+    url: https://www.xiaohongshu.com/user/profile/5f2be36200000000010036b2
+  - name: twitter
+    icon: x
+    title: X / Twitter
+    url: https://x.com/m4ker
+  - name: email
+    icon: gmail
+    title: 发邮件
+    url: mailto:makerwang@gmail.com
+
+# Sidebar
+sidebar: right
+widgets:
+- category
+- archive
+#- link
+#- tagcloud
+#- recent_posts
+
+# Miscellaneous
+google_analytics:
+favicon: /favicon.png
+twitter: m4ker
+google_plus:
+fb_admins:
+fb_app_id:
+

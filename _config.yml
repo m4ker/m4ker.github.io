@@ -9,7 +9,7 @@ title: "Maker's Blog"
 subtitle: "我相信，太阳底下有很多值得去的地方，最近的就在我们心中。"
 description:
 author: 王默
-language:
+language: zh-CN
 timezone:
 
 # URL
@@ -85,7 +85,9 @@ plugins:
   hexo-generator-sitemap
 
 ## Themes: http://hexo.io/themes/
-theme: landscape
+theme: landscape2
+#theme: landscape
+#theme: simplest
 #theme: simplest
 #theme: maupassant
 

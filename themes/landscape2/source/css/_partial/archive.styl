@@ -1,0 +1,138 @@
+.archives-wrap
+  @extend $block
+  margin: 32px 0
+  padding: 24px 32px
+
+.archive-year-wrap
+  margin-bottom: 6px
+
+.archive-year
+  @extend $block-caption
+  font-size: 1.05em
+  color: color-grey
+  margin: 0.4em 0 0.6em
+
+.archives
+  clearfix()
+
+.archive-article
+  border-bottom: 1px dashed #ecf0f4
+  &:last-child
+    border-bottom: none
+
+.archive-article-inner
+  padding: 12px 2px
+  margin: 0
+
+.archive-article-header
+  display: flex
+  align-items: baseline
+  gap: 16px
+
+.archive-article-title
+  text-decoration: none
+  font-weight: bold
+  font-size: 1.02em
+  color: color-default
+  transition: color 0.2s
+  line-height: 1.5
+  &:hover
+    color: color-link
+
+.archive-article-footer
+  margin-top: 1em
+
+.archive-article-date
+  color: color-grey
+  font-family: font-mono
+  text-decoration: none
+  font-size: 0.82em
+  line-height: 1em
+  flex: none
+  width: 72px
+  display: block
+
+#page-nav
+  clearfix()
+  margin: 40px 0 8px
+  text-align: center
+  color: color-grey
+  font-size: 0.95em
+  a, span
+    padding: 6px 13px
+    line-height: 1
+    border-radius: 4px
+  a
+    color: color-grey
+    text-decoration: none
+    &:hover
+      background: #e9edf3
+      color: color-default
+  .prev
+    float: left
+  .next
+    float: right
+  .page-number
+    display: inline-block
+    @media mq-mobile
+      display: none
+  .current
+    color: #fff
+    font-weight: bold
+    background: color-link
+  .space
+    color: color-border
+
+/* 按年折叠 */
+.year-fold
+  padding: 0 32px
+
+.year-fold details
+  border-bottom: 1px solid #ecf0f4
+  &:last-child
+    border-bottom: none
+
+.year-fold summary
+  display: flex
+  align-items: baseline
+  justify-content: space-between
+  padding: 16px 2px
+  cursor: pointer
+  list-style: none
+  user-select: none
+  &::-webkit-details-marker
+    display: none
+  &:hover
+    .fold-year
+      color: color-link
+
+.fold-year
+  font-size: 1.15em
+  font-weight: bold
+  color: #333
+  letter-spacing: 1px
+  transition: color 0.2s
+
+.fold-nian
+  font-size: 0.75em
+  font-weight: normal
+  color: color-grey
+  margin-left: 2px
+
+.fold-meta
+  font-size: 0.82em
+  color: color-grey
+  font-family: font-mono
+
+.fold-hint
+  margin-left: 10px
+  font-family: font-sans
+  &:after
+    content: "展开 ▾"
+    color: color-link
+
+details[open] > summary .fold-hint:after
+  content: "收起 ▴"
+
+.year-fold .archives
+  padding-bottom: 8px

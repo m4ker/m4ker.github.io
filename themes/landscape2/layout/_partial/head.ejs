@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <%
+  var title = page.title;
+
+  if (is_archive()){
+    title = '归档';
+
+    if (is_month()){
+      title += ' · ' + page.year + '年' + page.month + '月';
+    } else if (is_year()){
+      title += ' · ' + page.year + '年';
+    }
+  } else if (is_category()){
+    title = '分类 · ' + page.category;
+  } else if (is_tag()){
+    title = '标签 · ' + page.tag;
+  }
+  %>
+  <title><% if (title){ %><%= title %> | <% } %><%= config.title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <%- open_graph({twitter_id: theme.twitter, google_plus: theme.google_plus, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
+  <% if (theme.rss){ %>
+    <link rel="alternative" href="<%- theme.rss %>" title="<%= config.title %>" type="application/atom+xml">
+  <% } %>
+  <% if (theme.favicon){ %>
+    <link rel="icon" href="<%- theme.favicon %>" type="image/png" sizes="64x64">
+  <% } %>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!--
+  <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  -->
+  <%- css('fonts/wenkai/lxgwwenkailite-regular') %>
+  <%- css('fonts/wenkai/lxgwwenkailite-bold') %>
+  <link rel="stylesheet" href="<%- url_for('css/style.css') %>?v=<%= assetVer() %>">
+  <%- partial('google-analytics') %>
+</head>

@@ -1,0 +1,64 @@
+/* ---------- 移动抽屉（默认隐藏；原主题靠 #wrap 不透明遮盖，背景透明化后必须显式隐藏） ---------- */
+#mobile-nav
+  display: none
+
+@media mq-mobile
+  #mobile-nav
+    display: block
+    position: absolute
+    top: 0
+    right: 0
+    width: mobile-nav-width
+    height: 100%
+    background: color-mobile-nav-background
+    border-right: 1px solid #fff
+
+@media mq-mobile
+  .mobile-nav-link
+    display: block
+    color: color-grey
+    text-decoration: none
+    padding: 15px 20px
+    font-weight: bold
+    &:hover
+      color: #fff
+
+/* ---------- responsive typography & layout ---------- */
+@media mq-mobile
+  body
+    font-size: 14.5px
+  .outer
+    padding: 0 16px
+  .article-inner
+    padding: 16px 16px 12px
+  .article-entry
+    padding: 0
+  .article-title
+    font-size: 1.35em
+  .wp-gallery-photos
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+  .wp-gallery-img
+    float: none
+  figure.highlight,
+  .article-entry pre
+    margin-left: -16px
+    margin-right: -16px
+    padding-left: 16px
+    padding-right: 16px
+
+@media mq-tablet
+  body
+    font-size: 15px
+  .article-title
+    font-size: 1.5em
+
+@media mq-mobile
+  #article-nav
+    .article-nav-link-wrap
+      width: 100%
+      margin-top: 15px
+      text-align: left !important
+      padding-left: 0 !important
+      padding-right: 0 !important

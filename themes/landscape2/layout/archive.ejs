@@ -1,0 +1,29 @@
+<% config.per_page = 0 %>
+<% if (is_year() || is_month()) { %>
+  <%- partial('_partial/archive', {pagination: config.archive, index: true}) %>
+<% } else { %>
+  <%
+  var years = {};
+  var order = [];
+  site.posts.sort('date', -1).each(function(p){
+    var y = p.date.year();
+    if (!years[y]) { years[y] = []; order.push(y); }
+    years[y].push(p);
+  });
+  %>
+  <% order.forEach(function(y, yi){ %>
+    <section class="archives-wrap year-fold">
+      <details open>
+        <summary>
+          <span class="fold-year"><%= y %><span class="fold-nian">年</span></span>
+          <span class="fold-meta"><%= years[y].length %> 篇<span class="fold-hint"></span></span>
+        </summary>
+        <div class="archives">
+          <% years[y].forEach(function(p){ %>
+            <%- partial('_partial/archive-post', {post: p, index: true}) %>
+          <% }) %>
+        </div>
+      </details>
+    </section>
+  <% }); %>
+<% } %>
