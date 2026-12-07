@@ -67,7 +67,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=1796647200327">
+  <link rel="stylesheet" href="/css/style.css?v=1796647421882">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -140,17 +140,17 @@
 <p>从Windows 98开始,系统增加了图片预览功能,保存了图片的文件夹下会产生一个名为”Thumbs.db”的文件,这个文件会随着图片文件的增加而膨胀.奇怪的是,这个文件被删除后下次预览图片时它又会自动生成.</p>
 <p>下面教大家如何让系统不生成Thumbs.db.</p>
 <p>在”控制面板”中打开”文件夹选项”,在”文件夹选项”对话框中切换到”查看”标签,在”不缓存缩略图”复选框前打上”√”,再点击”确定”按钮退出即可.</p>
-<p><a href="http://www.foolbird.net/?attachment_id=168" title="1.jpg"><img src="/wp-content/uploads/2007/02/186_1.jpg" alt="1.jpg"></a></p>
+<p><a href="http://www.foolbird.net/?attachment_id=168" title="1.jpg"><img loading="lazy" src="/wp-content/uploads/2007/02/186_1.jpg" alt="1.jpg"></a></p>
 <p>好,现在我们可以确保不会在生成Thumbs.db了,但是已经生成的Thumbs.db是不会自动消失的,需要手动将硬盘中的Thumbs.db全部删掉.</p>
 <p>打开资源管理器或者我的电脑,点击工具栏上的”搜索”按钮或按快捷键Ctrl+F,在我的电脑范围内搜索Thumbs.db,按立即搜索,</p>
-<p><a href="http://www.foolbird.net/?attachment_id=169" title="2.jpg"><img src="/wp-content/uploads/2007/02/187_2.jpg" alt="2.jpg"></a></p>
+<p><a href="http://www.foolbird.net/?attachment_id=169" title="2.jpg"><img loading="lazy" src="/wp-content/uploads/2007/02/187_2.jpg" alt="2.jpg"></a></p>
 <p>等到出现搜索结果之后Ctrl+A选中全部文件,删除就OK了.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/456.html" data-id="cmxd6664y005wcgv932g67l48" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/456.html" data-id="cmxd9jfca005yb0v904sd8ic2" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/456.html#comments" class="article-comment-link">评论</a>
       
@@ -188,23 +188,49 @@
   <div class="article-inner waline-box">
     <div id="waline"></div>
   </div>
-  <link rel="stylesheet" href="/waline/waline.css">
-  <script src="/waline/waline.js"></script>
   <script>
-    Waline.init({
-      el: '#waline',
-      serverURL: 'https://talk.foolbird.net',
-      lang: 'zh-CN',
-      avatar: 'mp',
-      requiredFields: ['nick', 'mail'],
-      wordLimit: 500,
-      pageSize: 20,
-      imageUploader: false,
-      search: false,
-      pageview: false,
-      commentCount: false,
-      locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
-    });
+    (function () {
+      var mount = document.getElementById('waline');
+      if (!mount) return;
+      var started = false;
+      function loadWaline() {
+        if (started) return;
+        started = true;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/waline/waline.css';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = '/waline/waline.js';
+        js.onload = function () {
+          Waline.init({
+            el: '#waline',
+            serverURL: 'https://talk.foolbird.net',
+            lang: 'zh-CN',
+            avatar: 'mp',
+            requiredFields: ['nick', 'mail'],
+            wordLimit: 500,
+            pageSize: 20,
+            imageUploader: false,
+            search: false,
+            pageview: false,
+            commentCount: false,
+            locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
+          });
+        };
+        document.head.appendChild(js);
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { loadWaline(); io.disconnect(); }
+          });
+        }, { rootMargin: '200px' });
+        io.observe(mount);
+      } else {
+        window.addEventListener('load', loadWaline);
+      }
+    })();
   </script>
 </section>
 </section>
@@ -224,7 +250,7 @@
   <span class="social-item social-wechat" tabindex="0" title="公众号" style="color:#07C160">
     <svg class="social-glyph" viewBox="0 1.5 24 21" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z" fill="currentColor"/></svg>
     <span class="social-tip">
-      <img src="/images/social/wechat-qr.png" alt="扫码关注「老王爱科技」">
+      <img loading="lazy" src="/images/social/wechat-qr.png" alt="扫码关注「老王爱科技」">
       <span class="social-tip-text">扫码关注「老王爱科技」</span>
     </span>
   </span>
@@ -310,7 +336,7 @@
 
 
 
-<script src="/js/script.js?v=1796647200327"></script>
+<script src="/js/script.js?v=1796647421882"></script>
 
   </div>
 </body>

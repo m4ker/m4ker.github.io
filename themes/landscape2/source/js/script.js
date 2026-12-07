@@ -169,7 +169,15 @@
     pick = bgs[Math.floor(Math.random() * bgs.length)];
     try { sessionStorage.setItem('site-bg', pick); } catch (e) {}
   }
-  $('body').addClass(pick);
+  // 背景图异步加载：页面 load / 浏览器空闲后再挂 class，避免背景图抢占首屏带宽
+  function applyBg(){ $('body').addClass(pick); }
+  if (window.requestIdleCallback) {
+    requestIdleCallback(applyBg, { timeout: 2000 });
+  } else if (window.addEventListener) {
+    window.addEventListener('load', applyBg);
+  } else {
+    setTimeout(applyBg, 500);
+  }
 
   // Make #sidebar as tall as #main so the sticky 关注 widget can pin
   // for the whole article (float columns otherwise only span their own content)

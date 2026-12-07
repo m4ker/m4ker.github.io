@@ -26,7 +26,7 @@
           <div class="wp-gallery-photos">
             <% post.wpphotos.forEach(function(photo, i){ %>
               <a class="wp-gallery-img fancybox" href="<%- url_for(photo.split(',')[0]).replace(/-150x150/g, '') %>" rel="wp_gallery_<%= post._id %>">
-                <img src="<%- url_for(post.wpphotos.length <= 3 ? photo.split(',')[0].replace(/-150x150/g, '') : photo.split(',')[0]) %>" itemprop="image" alt="<%- photo.split(',')[1] %>">
+                <img src="<%- url_for(post.wpphotos.length <= 3 ? photo.split(',')[0].replace(/-150x150/g, '') : photo.split(',')[0]) %>" itemprop="image" alt="<%- photo.split(',')[1] %>" loading="lazy">
               </a>
             <% }) %>
           </div>
@@ -52,23 +52,49 @@
   <div class="article-inner waline-box">
     <div id="waline"></div>
   </div>
-  <link rel="stylesheet" href="<%- url_for('/waline/waline.css') %>">
-  <script src="<%- url_for('/waline/waline.js') %>"></script>
   <script>
-    Waline.init({
-      el: '#waline',
-      serverURL: '<%= theme.waline %>',
-      lang: 'zh-CN',
-      avatar: 'mp',
-      requiredFields: ['nick', 'mail'],
-      wordLimit: 500,
-      pageSize: 20,
-      imageUploader: false,
-      search: false,
-      pageview: false,
-      commentCount: false,
-      locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
-    });
+    (function () {
+      var mount = document.getElementById('waline');
+      if (!mount) return;
+      var started = false;
+      function loadWaline() {
+        if (started) return;
+        started = true;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '<%- url_for("/waline/waline.css") %>';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = '<%- url_for("/waline/waline.js") %>';
+        js.onload = function () {
+          Waline.init({
+            el: '#waline',
+            serverURL: '<%= theme.waline %>',
+            lang: 'zh-CN',
+            avatar: 'mp',
+            requiredFields: ['nick', 'mail'],
+            wordLimit: 500,
+            pageSize: 20,
+            imageUploader: false,
+            search: false,
+            pageview: false,
+            commentCount: false,
+            locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
+          });
+        };
+        document.head.appendChild(js);
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { loadWaline(); io.disconnect(); }
+          });
+        }, { rootMargin: '200px' });
+        io.observe(mount);
+      } else {
+        window.addEventListener('load', loadWaline);
+      }
+    })();
   </script>
 </section>
 <% } %>
