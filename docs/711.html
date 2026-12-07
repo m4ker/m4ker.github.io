@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   
   <title>关于错误消息的跳转 | Maker&#39;s Blog</title>
+  
+  <meta name="description" content="下午在做项目的后期测试, 发现错误消息那里会出现一些问题. 为了能保存用户出错之前输入的数据,错误页使用了javascrtp中的history.go(-1)返回出错的页面. 但今天发现在ie下返回页面显示页面已过期,火狐3.0下要求重新发送请求. 在网上找了一下,用 1session_cache_limiter(&amp;#x27;private&amp;#x27;); 可以解决, 但是究竟为什么还没有看明白,">
+  <link rel="canonical" href="https://blog.foolbird.net/711.html">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="下午在做项目的后期测试, 发现错误消息那里会出现一些问题. 为了能保存用户出错之前输入的数据,错误页使用了javascrtp中的history.go(-1)返回出错的页面. 但今天发现在ie下返回页面显示页面已过期,火狐3.0下要求重新发送请求. 在网上找了一下,用 1session_cache_limiter(&#x27;private&#x27;); 可以解决, 但是究竟为什么还没有看明白,">
 <meta property="og:type" content="article">
@@ -38,7 +41,7 @@
   
 <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-bold.css">
 
-  <link rel="stylesheet" href="/css/style.css?v=1796634113009">
+  <link rel="stylesheet" href="/css/style.css?v=1796639653019">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -283,7 +286,7 @@
 
 
 
-<script src="/js/script.js?v=1796634113009"></script>
+<script src="/js/script.js?v=1796639653019"></script>
 
   </div>
 </body>

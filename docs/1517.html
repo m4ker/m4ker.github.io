@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   
   <title>解决PHP生成UTF-8编码的CSV文件用Excel打开乱码的问题 | Maker&#39;s Blog</title>
+  
+  <meta name="description" content="其实这个问题很久之前遇到过, 应该是没解决, 当时的情况是openoffice打开正常而excel打开不正常, 后来也没解决了, 只能把编码转了. 这次又遇到这个问题了, 在网上一番寻找, 在一篇java的文章里找到了原因, 是由于输出的CSV文件中没有BOM. 什么是BOM? 在UCS 编码中有一个叫做”ZERO WIDTH NO-BREAK SPACE”的字符，它的编码是FEFF。而FFFE在">
+  <link rel="canonical" href="https://blog.foolbird.net/1517.html">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="其实这个问题很久之前遇到过, 应该是没解决, 当时的情况是openoffice打开正常而excel打开不正常, 后来也没解决了, 只能把编码转了. 这次又遇到这个问题了, 在网上一番寻找, 在一篇java的文章里找到了原因, 是由于输出的CSV文件中没有BOM.  什么是BOM? 在UCS 编码中有一个叫做”ZERO WIDTH NO-BREAK SPACE”的字符，它的编码是FEFF。而FFFE">
 <meta property="og:type" content="article">
@@ -37,7 +40,7 @@
   
 <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-bold.css">
 
-  <link rel="stylesheet" href="/css/style.css?v=1796634113009">
+  <link rel="stylesheet" href="/css/style.css?v=1796639653019">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -278,7 +281,7 @@
 
 
 
-<script src="/js/script.js?v=1796634113009"></script>
+<script src="/js/script.js?v=1796639653019"></script>
 
   </div>
 </body>

@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   
   <title>mkdir的前世今生 | Maker&#39;s Blog</title>
+  
+  <meta name="description" content="前几日有同事询问我Yii2中是否有封装递归创建目录的方法，我告知了他CFileHelper的用法，对这个事情我从未有过怀疑，任何成熟的框架必然会封装各种文件操作的方法，但过后我寻思良久，mkdir明明有$recursive参数，为何所有的框架都要封装创建文件的方法呢？ 用过PHP4的人可能还记得，PHP4中的mkdir定义是这样的： 1bool mkdir ( string $pathname [">
+  <link rel="canonical" href="https://blog.foolbird.net/4569.html">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="前几日有同事询问我Yii2中是否有封装递归创建目录的方法，我告知了他CFileHelper的用法，对这个事情我从未有过怀疑，任何成熟的框架必然会封装各种文件操作的方法，但过后我寻思良久，mkdir明明有$recursive参数，为何所有的框架都要封装创建文件的方法呢？ 用过PHP4的人可能还记得，PHP4中的mkdir定义是这样的： 1bool mkdir ( string $pathname [">
 <meta property="og:type" content="article">
@@ -36,7 +39,7 @@
   
 <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-bold.css">
 
-  <link rel="stylesheet" href="/css/style.css?v=1796634113009">
+  <link rel="stylesheet" href="/css/style.css?v=1796639653019">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -291,7 +294,7 @@
 
 
 
-<script src="/js/script.js?v=1796634113009"></script>
+<script src="/js/script.js?v=1796639653019"></script>
 
   </div>
 </body>
