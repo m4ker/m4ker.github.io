@@ -12,10 +12,20 @@
     </div>
     <div id="header-inner" class="inner">
       <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        <% for (var i in theme.menu){ %>
-          <a class="main-nav-link" href="<%- url_for(theme.menu[i]) %>"><%= i %></a>
-        <% } %>
+        <a id="nav-toggle" class="nav-icon"></a>
+        <a class="main-nav-link" href="<%- url_for('/') %>">首页</a>
+        <span class="nav-dd">
+          <a class="main-nav-link nav-dd-toggle" href="javascript:void(0)" aria-haspopup="true">分类</a>
+          <span class="nav-dd-menu">
+            <a href="<%- url_for('/categories/故事/') %>">故事</a>
+            <a href="<%- url_for('/categories/技术/') %>">技术</a>
+            <a href="<%- url_for('/categories/旅行/') %>">旅行</a>
+            <a href="<%- url_for('/categories/维权/') %>">维权</a>
+            <a href="<%- url_for('/categories/投资/') %>">投资</a>
+          </span>
+        </span>
+        <a class="main-nav-link" href="/archives">归档</a>
+        <a class="main-nav-link" href="/history">大事纪</a>
         <% if (theme.rss){ %>
           <a class="main-nav-link" href="<%- theme.rss %>" title="RSS Feed">RSS</a>
         <% } %>
