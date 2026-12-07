@@ -97,7 +97,6 @@ deploy:
   type:
 
 # Comment
-disqus_shortname: makerwang
 
 feed:
   enable: true

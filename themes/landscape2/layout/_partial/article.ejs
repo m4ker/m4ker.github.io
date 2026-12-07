@@ -36,8 +36,8 @@
     </div>
     <footer class="article-footer">
       <a data-url="<%- post.permalink %>" data-id="<%= post._id %>" class="article-share-link">分享</a>
-      <% if (post.comments && config.disqus_shortname){ %>
-        <a href="<%- post.permalink %>#disqus_thread" class="article-comment-link">评论</a>
+      <% if (post.comments && theme.waline){ %>
+        <a href="<%- post.permalink %>#comments" class="article-comment-link">评论</a>
       <% } %>
       <%- partial('post/tag') %>
     </footer>
@@ -47,10 +47,28 @@
   </div>
 </article>
 
-<% if (!index && post.comments && config.disqus_shortname){ %>
+<% if (!index && post.comments && theme.waline){ %>
 <section id="comments">
-  <div id="disqus_thread">
-    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+  <div class="article-inner waline-box">
+    <div id="waline"></div>
   </div>
+  <link rel="stylesheet" href="<%- url_for('/waline/waline.css') %>">
+  <script src="<%- url_for('/waline/waline.js') %>"></script>
+  <script>
+    Waline.init({
+      el: '#waline',
+      serverURL: '<%= theme.waline %>',
+      lang: 'zh-CN',
+      avatar: 'mp',
+      requiredFields: ['nick', 'mail'],
+      wordLimit: 500,
+      pageSize: 20,
+      imageUploader: false,
+      search: false,
+      pageview: false,
+      commentCount: false,
+      locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
+    });
+  </script>
 </section>
 <% } %>

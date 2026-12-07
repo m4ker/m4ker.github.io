@@ -29,6 +29,9 @@ social:
     title: 发邮件
     url: mailto:makerwang@gmail.com
 
+# 评论系统（Waline on Cloudflare Workers）
+waline: https://talk.foolbird.net
+
 # Sidebar
 sidebar: right
 widgets:

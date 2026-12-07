@@ -1038,6 +1038,16 @@ a.article-title:hover {
     min-width: 520px;
   }
 }
+#comments {
+  margin-top: 32px;
+}
+.waline-box {
+  padding: 24px 32px 32px;
+}
+#article-nav {
+  border-top: 1px solid #f0efe8;
+  padding-top: 16px;
+}
 .article-entry p.post-note {
   text-align: left;
   text-indent: 0;

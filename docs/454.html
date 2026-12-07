@@ -39,7 +39,7 @@
   
 <link rel="stylesheet" href="/fonts/wenkai/lxgwwenkailite-bold.css">
 
-  <link rel="stylesheet" href="/css/style.css?v=1796629522902">
+  <link rel="stylesheet" href="/css/style.css?v=1796633570456">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -121,9 +121,9 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/454.html" data-id="cmxcyuedn005v9wv9gxdv866d" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/454.html" data-id="cmxd19061005u84v940syhyip" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/454.html#disqus_thread" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/454.html#comments" class="article-comment-link">评论</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E9%AD%94%E5%85%BD%E4%BA%89%E9%9C%B8/" rel="tag">魔兽争霸</a></li></ul>
@@ -156,9 +156,27 @@
 
 
 <section id="comments">
-  <div id="disqus_thread">
-    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+  <div class="article-inner waline-box">
+    <div id="waline"></div>
   </div>
+  <link rel="stylesheet" href="/waline/waline.css">
+  <script src="/waline/waline.js"></script>
+  <script>
+    Waline.init({
+      el: '#waline',
+      serverURL: 'https://talk.foolbird.net',
+      lang: 'zh-CN',
+      avatar: 'mp',
+      requiredFields: ['nick', 'mail'],
+      wordLimit: 500,
+      pageSize: 20,
+      imageUploader: false,
+      search: false,
+      pageview: false,
+      commentCount: false,
+      locale: { placeholder: '写下你的评论……（邮箱仅用于回复通知，不会公开）' }
+    });
+  </script>
 </section>
 </section>
         
@@ -251,22 +269,6 @@
   
 </nav>
     
-<script>
-  var disqus_shortname = 'makerwang';
-  
-  var disqus_url = 'https://blog.foolbird.net/454.html';
-  
-  (function(){
-    var dsq = document.createElement('script');
-    dsq.type = 'text/javascript';
-    dsq.async = true;
-    dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-  })();
-</script>
-
-
-
 <script src="/js/jquery.min.js"></script>
 
 
@@ -279,7 +281,7 @@
 
 
 
-<script src="/js/script.js?v=1796629522902"></script>
+<script src="/js/script.js?v=1796633570456"></script>
 
   </div>
 </body>
