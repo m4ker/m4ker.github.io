@@ -14,16 +14,11 @@
       <nav id="main-nav">
         <a id="nav-toggle" class="nav-icon"></a>
         <a class="main-nav-link" href="<%- url_for('/') %>">首页</a>
-        <span class="nav-dd">
-          <a class="main-nav-link nav-dd-toggle" href="javascript:void(0)" aria-haspopup="true">分类</a>
-          <span class="nav-dd-menu">
-            <a href="<%- url_for('/categories/故事/') %>">故事</a>
-            <a href="<%- url_for('/categories/技术/') %>">技术</a>
-            <a href="<%- url_for('/categories/旅行/') %>">旅行</a>
-            <a href="<%- url_for('/categories/维权/') %>">维权</a>
-            <a href="<%- url_for('/categories/投资/') %>">投资</a>
-          </span>
-        </span>
+        <a class="main-nav-link" href="<%- url_for('/categories/故事/') %>">故事</a>
+        <a class="main-nav-link" href="<%- url_for('/categories/技术/') %>">技术</a>
+        <a class="main-nav-link" href="<%- url_for('/categories/旅行/') %>">旅行</a>
+        <a class="main-nav-link" href="<%- url_for('/categories/维权/') %>">维权</a>
+        <a class="main-nav-link" href="<%- url_for('/categories/投资/') %>">投资</a>
         <a class="main-nav-link" href="/archives">归档</a>
         <a class="main-nav-link" href="/history">大事纪</a>
         <% if (theme.rss){ %>
