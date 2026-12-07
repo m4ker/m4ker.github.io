@@ -64,13 +64,15 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=1796667937824">
+  <link rel="stylesheet" href="/css/style.css?v=1796668194548">
   <!-- 导航增强：≤900px 抽屉（含平板）。桌面为平铺链接，不依赖主题原有 479px 断点与 transform 过渡 -->
 <style>
   /* ---------- ≤900px：导航收进抽屉（含平板） ---------- */
   @media (max-width: 900px) {
     .main-nav-link { display: none !important; }
     #nav-toggle { display: block; padding-right: 0; }
+    /* 汉堡字形：主题把 ☰ 绑在旧 id 的 ::before 上，换 id 后必须自己补 */
+    #nav-toggle:before { content: "\f0c9"; }
     #mobile-nav {
       display: block;
       position: absolute;
@@ -520,7 +522,7 @@
 
 
 
-<script src="/js/script.js?v=1796667937824"></script>
+<script src="/js/script.js?v=1796668194548"></script>
 
   </div>
 </body>

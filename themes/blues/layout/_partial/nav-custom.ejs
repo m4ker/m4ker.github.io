@@ -4,6 +4,8 @@
   @media (max-width: 900px) {
     .main-nav-link { display: none !important; }
     #nav-toggle { display: block; padding-right: 0; }
+    /* 汉堡字形：主题把 ☰ 绑在旧 id 的 ::before 上，换 id 后必须自己补 */
+    #nav-toggle:before { content: "\f0c9"; }
     #mobile-nav {
       display: block;
       position: absolute;
