@@ -16,7 +16,7 @@
 <meta property="og:description" content="刚刚开到了执行运算符这里,应该算是个很独特的运算符吧,可以将反引号中的内容作为外壳命令来执行,并将其输出信息返回 什么是外壳命令我还不太懂,应该和操作系统有关系,我只在windows下的php环境中做了测试,代码如下 123&lt;?php$output &#x3D; &#96;dir d:\&#96;;echo &quot;&lt;pre&gt;$output&lt;&#x2F;pre&gt;&quot;; 成功的输出了D:下的所">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2007-06-07T19:46:50.000Z">
-<meta property="article:modified_time" content="2026-05-19T20:06:29.558Z">
+<meta property="article:modified_time" content="2026-12-07T13:14:13.864Z">
 <meta property="article:author" content="王默">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@m4ker">
@@ -134,7 +134,7 @@
 <p>什么是外壳命令我还不太懂,应该和操作系统有关系,我只在windows下的php环境中做了测试,代码如下</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="variable">$output</span> = `dir d:\`;</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&quot;&lt;pre&gt;<span class="subst">$output</span>&lt;/pre&gt;&quot;</span>;</span><br></pre></td></tr></table></figure>
 <p>成功的输出了D:下的所有目录.</p>
-<p>**<font color="#ff0000">注</font>: **反引号运算符在激活了 **安全模式** 或者关闭了 **shell_exec()** 时是无效的。</p
+<p><strong><font color="#ff0000">注</font>：</strong>反引号运算符在激活了 <strong>安全模式</strong> 或者关闭了 <strong>shell_exec()</strong> 时是无效的。</p>
 
         
       
