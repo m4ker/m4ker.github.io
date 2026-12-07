@@ -33,18 +33,26 @@
   <!--
   <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
   -->
-  <!-- 字体延迟加载：页面功能就绪（浏览器空闲）后再下载中文字体，避免 1~2MB 字体抢占首屏带宽；下载完由 font-display:swap 平滑切换 -->
+  <!-- 字体延迟加载：页面功能就绪（浏览器空闲）后再下载中文字体；走公共 CDN（npm 包 lxgw-wenkai-lite-webfont），国内优先 npmmirror、不可用回退 jsDelivr；下载完由 font-display:swap 平滑切换 -->
   <script>
     (function () {
       var fontUrls = [
-        "/fonts/wenkai/lxgwwenkailite-regular.css",
-        "/fonts/wenkai/lxgwwenkailite-bold.css"
+        ["https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/lxgwwenkailite-regular.css",
+         "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css"],
+        ["https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/lxgwwenkailite-bold.css",
+         "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-bold.css"]
       ];
       function loadFonts() {
-        fontUrls.forEach(function (href) {
+        fontUrls.forEach(function (pair) {
           var link = document.createElement('link');
           link.rel = 'stylesheet';
-          link.href = href;
+          link.href = pair[0];
+          link.onerror = function () {
+            var fb = document.createElement('link');
+            fb.rel = 'stylesheet';
+            fb.href = pair[1];
+            document.head.appendChild(fb);
+          };
           document.head.appendChild(link);
         });
       }
@@ -57,7 +65,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/css/style.css?v=1796646807928">
+  <link rel="stylesheet" href="/css/style.css?v=1796647200327">
   
 
 <meta name="generator" content="Hexo 7.3.0"></head>
@@ -325,7 +333,7 @@
 
 
 
-<script src="/js/script.js?v=1796646807928"></script>
+<script src="/js/script.js?v=1796647200327"></script>
 
   </div>
 </body>
