@@ -174,6 +174,76 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-4582" class="article article-type-post" itemscope itemprop="blogPost">
+
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/4582.html">说说PHP在Web上的运行模式</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      <a href="/4582.html" class="article-date">
+  <time datetime="2015-07-17T09:45:10.000Z" itemprop="datePublished">2015年7月17日</time>
+</a>
+      
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+  </div>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>在各种环境上配置过无数次运行环境之后，我们好像还是搞不清PHP到底是怎么被执行的以及在不同的环境中有什么区别，曾经还和一个架构师因为PHP到底有几种运行模式这个事儿理论过，所以今天花一点时间研究一下。</p>
+<h2 id="一-常见的运行模式"><a href="#一-常见的运行模式" class="headerlink" title="一. 常见的运行模式"></a>一. 常见的运行模式</h2><h3 id="在Apache中，PHP通常有以下3种运行模式："><a href="#在Apache中，PHP通常有以下3种运行模式：" class="headerlink" title="在Apache中，PHP通常有以下3种运行模式："></a>在Apache中，PHP通常有以下3种运行模式：</h3><ol>
+<li>CGI</li>
+<li>apache2handler(mod_php)</li>
+<li>FastCGI</li>
+</ol>
+<h3 id="在IIS中，PHP通常有以下3种运行模式："><a href="#在IIS中，PHP通常有以下3种运行模式：" class="headerlink" title="在IIS中，PHP通常有以下3种运行模式："></a>在IIS中，PHP通常有以下3种运行模式：</h3><ol>
+<li>CGI</li>
+<li>ISAPI</li>
+<li>FastCGI</li>
+</ol>
+<p>在Nginx中，默认支持的模式只有 FastCGI。</p>
+<h2 id="二-那么问题来了，到底什么是CGI，什么是FastCGI还有ISAPI"><a href="#二-那么问题来了，到底什么是CGI，什么是FastCGI还有ISAPI" class="headerlink" title="二. 那么问题来了，到底什么是CGI，什么是FastCGI还有ISAPI"></a>二. 那么问题来了，到底什么是CGI，什么是FastCGI还有ISAPI</h2><h3 id="CGI"><a href="#CGI" class="headerlink" title="CGI"></a>CGI</h3><p>CGI 全称 Common Gateway Interface， 中文是“通用网关接口”，在维基百科上的说明是这样的：</p>
+<blockquote>
+<p>CGI描述了客户端和服务器程序之间传输数据的一种标准。<br>但实际上这个说明是有明显<strong>歧义</strong>的，不利于我们理解CGI这个概念，百度百科上的说明是这样的：<br>CGI是外部应用程序（CGI程序）与Web服务器之间的接口标准，是在CGI程序和Web服务器之间传递信息的规程。<br>简单的说，CGI规定了Web服务器程序如何调用PHP（或者其他程序），以及PHP该如何响应服务器程序的调用。</p>
+</blockquote>
+<h3 id="FastCGI"><a href="#FastCGI" class="headerlink" title="FastCGI"></a>FastCGI</h3><p>解释FastCGI之前必须要了解CGI的运行原理，Web服务器每次接收到CGI请求都要去创建（fork）一个PHP进程，然后执行程序，返回结果，再销毁进程，网上把这种执行模式叫做fork-and-execute。</p>
+<p>而这种执行模式的问题在于，每次都要消耗大量的系统资源去创建和销毁PHP进程。所以就出现了FastCGI标准，FastCGI通常是一个进程管理器，他会初始化很多PHP进程，如果服务器发来CGI请求，进程管理器会把这个请求分配到其中一个PHP进程，返回结果后并不销毁进程，而是等待下一次分配请求。</p>
+<p>我们常用的PHP-FPM实际上是一个实现了FastCGI标准的进程管理器，另外还有PHP-CGI也是。</p>
+<h3 id="Apache2handler"><a href="#Apache2handler" class="headerlink" title="Apache2handler"></a>Apache2handler</h3><p>这是我们在Linux下部署环境常用的一种模式，也是Apache默认的模式，Apache通过mod_php5模块来调用PHP。</p>
+<p>Apache中还有一个模式的概念，一般指的是prefork，worker，event，不过这和我们这里要研究的PHP运行模式没有太大关系，其实PHP-FPM也有几种不同的工作模式，这样说下去天要黑了。</p>
+<h3 id="ISAPI"><a href="#ISAPI" class="headerlink" title="ISAPI"></a>ISAPI</h3><p>好吧，其实我从来没接触过ISAPI，这是微软设计的一套CGI标准，只适用于Windows平台。</p>
+<p>在PHP源码中的sapi目录还有<strong>cli</strong>，<strong>phpdbg</strong>，<strong>embed，litespeed</strong>等执行模式，不过都是web之外的东西。关于这些不同的运行模式的区别与优劣，其实是个很深奥的学问，待我研究明白再和大家娓娓道来。</p>
+<p>参考：<a href="http://segmentfault.com/q/1010000000256516">http://segmentfault.com/q/1010000000256516</a></p>
+
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.foolbird.net/4582.html" data-id="cmxeylw8u006b40v91xi5h2r4" class="article-share-link">分享</a>
+      
+        <a href="https://blog.foolbird.net/4582.html#comments" class="article-comment-link">评论</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
+
+    </footer>
+  
+  </div>
+</article>
+
+
+  
     <article id="post-4569" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
@@ -229,7 +299,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/4569.html" data-id="cmxdjrhgf00643cv92zraebdk" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/4569.html" data-id="cmxeylw8u006740v94u7vckkp" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/4569.html#comments" class="article-comment-link">评论</a>
       
@@ -280,7 +350,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/4551.html" data-id="cmxdjrhge005w3cv9gd5h69nq" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/4551.html" data-id="cmxeylw8t006040v9djf3ft2i" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/4551.html#comments" class="article-comment-link">评论</a>
       
@@ -343,111 +413,111 @@
         <div class="wp-gallery">
           <div class="wp-gallery-photos">
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_123533_2084068.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_123533_2084068.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140831_123533_2084068-150x150.jpg" itemprop="image" alt="崇左市龙州县金龙镇" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_142746_1766211.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_142746_1766211.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140831_142746_1766211-150x150.jpg" itemprop="image" alt="教师宿舍" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_143740_2144932.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_143740_2144932.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140831_143740_2144932-150x150.jpg" itemprop="image" alt="宿舍外景" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140903_195303_1756680.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140903_195303_1756680.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140903_195303_1756680-150x150.jpg" itemprop="image" alt="学校厨房" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140903_195826_1592151.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140903_195826_1592151.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140903_195826_1592151-150x150.jpg" itemprop="image" alt="晚餐" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_151538_1929369.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140831_151538_1929369.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140831_151538_1929369-150x150.jpg" itemprop="image" alt="山路" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_100812_2040095.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_100812_2040095.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140901_100812_2040095-150x150.jpg" itemprop="image" alt="四年级的教室" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_180731_1984970.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_180731_1984970.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140901_180731_1984970-150x150.jpg" itemprop="image" alt="美丽的金龙湖" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_142524_1443195.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140901_142524_1443195.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140901_142524_1443195-150x150.jpg" itemprop="image" alt="以前的成绩单" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141113_084051_2078086.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141113_084051_2078086.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141113_084051_2078086-150x150.jpg" itemprop="image" alt="期中考试" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140902_104522_2240898.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140902_104522_2240898.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140902_104522_2240898-150x150.jpg" itemprop="image" alt="带着妹妹上课的孩子" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141120_155300_2053192.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141120_155300_2053192.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141120_155300_2053192-150x150.jpg" itemprop="image" alt="放电影" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141027_114526_2348575.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141027_114526_2348575.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141027_114526_2348575-150x150.jpg" itemprop="image" alt="肖老师教会了孩子们下象棋" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141008_143811_1911467.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141008_143811_1911467.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141008_143811_1911467-150x150.jpg" itemprop="image" alt="朱老师的音乐课" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20150112_162014_2466876.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20150112_162014_2466876.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20150112_162014_2466876-150x150.jpg" itemprop="image" alt="肖老师和孩子们" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141024_173750_2234005.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141024_173750_2234005.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141024_173750_2234005-150x150.jpg" itemprop="image" alt="孩子们带我们去溶洞" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141230_110324_1857451.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141230_110324_1857451.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141230_110324_1857451-150x150.jpg" itemprop="image" alt="这小鬼每天都来骚扰我" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140905_170617_2753999.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140905_170617_2753999.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140905_170617_2753999-150x150.jpg" itemprop="image" alt="清澈的泉水" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140919_170952_1365620.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140919_170952_1365620.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140919_170952_1365620-150x150.jpg" itemprop="image" alt="罗非鱼" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140906_202232_2134375.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140906_202232_2134375.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140906_202232_2134375-150x150.jpg" itemprop="image" alt="凭祥的越南菜馆" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140917_174703_1390721.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140917_174703_1390721.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140917_174703_1390721-150x150.jpg" itemprop="image" alt="台风过后" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140926_173303_2973454.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20140926_173303_2973454.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20140926_173303_2973454-150x150.jpg" itemprop="image" alt="镇中学附近的游泳池" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141123_115400_2149768.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141123_115400_2149768.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141123_115400_2149768-150x150.jpg" itemprop="image" alt="糍粑" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141123_115538_1820889.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141123_115538_1820889.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141123_115538_1820889-150x150.jpg" itemprop="image" alt="糍粑" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141213_151848_1561241.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/IMG_20141213_151848_1561241.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/IMG_20141213_151848_1561241-150x150.jpg" itemprop="image" alt="方形粽" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E5%9B%9B%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E5%9B%9B%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E5%9B%9B%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1-150x150.jpg" itemprop="image" alt="四年级合影" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E4%BA%94%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1.jpg" rel="wp_gallery_cmxdjrhgd005p3cv978svdjhm">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E4%BA%94%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1.jpg" rel="wp_gallery_cmxeylw8s005s40v9g52hfd4b">
                 <img src="/wp-content/uploads/2015/01/%E6%94%AF%E6%95%99%E4%BA%94%E5%B9%B4%E7%BA%A7%E5%90%88%E5%BD%B1-150x150.jpg" itemprop="image" alt="五年级合影" loading="lazy">
               </a>
             
@@ -457,7 +527,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/4503.html" data-id="cmxdjrhgd005p3cv978svdjhm" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/4503.html" data-id="cmxeylw8s005s40v9g52hfd4b" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/4503.html#comments" class="article-comment-link">评论</a>
       
@@ -509,159 +579,159 @@
         <div class="wp-gallery">
           <div class="wp-gallery-photos">
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_105551.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_105551.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_105551-150x150.jpg" itemprop="image" alt="呼伦贝尔草原" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_105736.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_105736.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_105736-150x150.jpg" itemprop="image" alt="蒲公英" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_113841.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_113841.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_113841-150x150.jpg" itemprop="image" alt="呼伦贝尔草原" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_142346.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_142346.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_142346-150x150.jpg" itemprop="image" alt="根河湿地" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_143932.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_143932.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_143932-150x150.jpg" itemprop="image" alt="IMG_20140531_143932" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_161311.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_161311.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_161311-150x150.jpg" itemprop="image" alt="白桦林" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_171403.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_171403.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_171403-150x150.jpg" itemprop="image" alt="恩和" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_182351.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_182351.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_182351-150x150.jpg" itemprop="image" alt="恩和" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_182411.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_182411.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_182411-150x150.jpg" itemprop="image" alt="恩和" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_185645.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140531_185645.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140531_185645-150x150.jpg" itemprop="image" alt="恩和" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_033847.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_033847.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_033847-150x150.jpg" itemprop="image" alt="恩和朝霞" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_034541.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_034541.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_034541-150x150.jpg" itemprop="image" alt="恩和朝霞" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_040910.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_040910.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_040910-150x150.jpg" itemprop="image" alt="恩和日出" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_041336.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_041336.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_041336-150x150.jpg" itemprop="image" alt="恩和" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_041723.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_041723.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_041723-150x150.jpg" itemprop="image" alt="恩和牧场国际青年旅社" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_094838.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_094838.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_094838-150x150.jpg" itemprop="image" alt="哈乌尔河" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_094859.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_094859.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_094859-150x150.jpg" itemprop="image" alt="哈乌尔河" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_095007.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_095007.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_095007-150x150.jpg" itemprop="image" alt="哈乌尔河" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_113433.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_113433.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_113433-150x150.jpg" itemprop="image" alt="额尔古纳河对岸的俄罗斯村庄" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_115152.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_115152.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_115152-150x150.jpg" itemprop="image" alt="中俄边境额尔古纳河" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_153832.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_153832.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_153832-150x150.jpg" itemprop="image" alt="废弃的木屋" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_154452.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_154452.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_154452-150x150.jpg" itemprop="image" alt="IMG_20140601_154452" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_160331.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_160331.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_160331-150x150.jpg" itemprop="image" alt="木屋" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_162420.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_162420.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_162420-150x150.jpg" itemprop="image" alt="巧妙的木屋结构" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_162758.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_162758.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_162758-150x150.jpg" itemprop="image" alt="我拍过最成功的人物照之一" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_183426.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_183426.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_183426-150x150.jpg" itemprop="image" alt="第一次钓鱼的战果" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_191619.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_191619.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_191619-150x150.jpg" itemprop="image" alt="IMG_20140601_191619" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192017.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192017.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_192017-150x150.jpg" itemprop="image" alt="额尔古纳河" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192340.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192340.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_192340-150x150.jpg" itemprop="image" alt="IMG_20140601_192340" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192600.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140601_192600.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140601_192600-150x150.jpg" itemprop="image" alt="额尔古纳河日落" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_040151.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_040151.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_040151-150x150.jpg" itemprop="image" alt="临江日出" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_040531.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_040531.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_040531-150x150.jpg" itemprop="image" alt="边防哨所" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_082515.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_082515.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_082515-150x150.jpg" itemprop="image" alt="芍药满山坡" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_085457.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_085457.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_085457-150x150.jpg" itemprop="image" alt="老鹰嘴" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_085928.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_085928.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_085928-150x150.jpg" itemprop="image" alt="同行的姑凉们" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_090150.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_090150.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_090150-150x150.jpg" itemprop="image" alt="IMG_20140602_090150" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_102344.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_102344.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_102344-150x150.jpg" itemprop="image" alt="IMG_20140602_102344" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_140410.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_140410.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_140410-150x150.jpg" itemprop="image" alt="IMG_20140602_140410" loading="lazy">
               </a>
             
-              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_142625.jpg" rel="wp_gallery_cmxdjrhgd005h3cv9bif58q2h">
+              <a class="wp-gallery-img fancybox" href="/wp-content/uploads/2014/06/IMG_20140602_142625.jpg" rel="wp_gallery_cmxeylw8s005o40v9gygj5i93">
                 <img src="/wp-content/uploads/2014/06/IMG_20140602_142625-150x150.jpg" itemprop="image" alt="敖鲁古雅部落的驯鹿" loading="lazy">
               </a>
             
@@ -671,83 +741,9 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/4316.html" data-id="cmxdjrhgd005h3cv9bif58q2h" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/4316.html" data-id="cmxeylw8s005o40v9gygj5i93" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/4316.html#comments" class="article-comment-link">评论</a>
-      
-      
-    </footer>
-  
-  </div>
-</article>
-
-
-  
-    <article id="post-4311" class="article article-type-post" itemscope itemprop="blogPost">
-
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/4311.html">学习笔记</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-meta">
-      <a href="/4311.html" class="article-date">
-  <time datetime="2014-06-05T12:42:59.000Z" itemprop="datePublished">2014年6月5日</time>
-</a>
-      
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
-  </div>
-
-    </div>
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>出游归来，游记稍后进行整理，先整理一些技术方面的问题。</p>
-<p>两周之前花了一点点时间研究了JS压缩工具 closure-compiler 和 YUI Compressor，主要用来压缩合并javascript代码和文件，YUI简单易用，closure稍微有点复杂，参数和用法也比较多，而且有很强大的解析引擎。</p>
-<ul>
-<li><a href="https://code.google.com/p/closure-compiler/">https://code.google.com/p/closure-compiler/</a></li>
-<li><a href="https://github.com/yui/yuicompressor/releases">https://github.com/yui/yuicompressor/releases</a></li>
-</ul>
-<p>这两天看了《redis入门指南》，好多问题豁然开朗，有了Redis妈妈再也不用担心我的性能了，以下redis特性：</p>
-<ul>
-<li>数据类型：</li>
-<li>字符串</li>
-<li>散列（hash）</li>
-<li>列表（list）</li>
-<li>集合（set）</li>
-<li>有序集合（sorted set）</li>
-<li>事务</li>
-<li>生存时间&amp;缓存</li>
-<li>排序:可以用过SORT命令来实现排序，分页，外链</li>
-<li>任务队列&amp;优先级</li>
-<li>发布&amp;订阅模式</li>
-<li>复制</li>
-<li>持久化</li>
-<li>脚本：使用lua语言自定义关键字及功能</li>
-</ul>
-<p>PHP5.3和PHP5.4的有太多的新特性，还需要慢慢消化，最近关于PHP的一些内容：</p>
-<ul>
-<li>任何代码都可以放在函数内部，包括函数和类；</li>
-<li>5.3开始支持closures（匿名函数）；</li>
-<li>5.4可以使用trait用来实现多重继承；</li>
-<li>5.3开始支持命名空间，手册中用目录来理解命名空间的的确非常通俗易懂。</li>
-</ul>
-
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/4311.html" data-id="cmxdjrhgc005e3cv9e6dzdyzc" class="article-share-link">分享</a>
-      
-        <a href="https://blog.foolbird.net/4311.html#comments" class="article-comment-link">评论</a>
       
       
     </footer>
@@ -829,7 +825,7 @@
         
           <li class="category-list-item">
             <a class="category-list-link" href="/categories/%E6%97%85%E8%A1%8C/">旅行</a>
-            <span class="category-list-count">29</span>
+            <span class="category-list-count">30</span>
           </li>
         
           <li class="category-list-item">
@@ -851,7 +847,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">内容归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
     </div>
   </div>
 
