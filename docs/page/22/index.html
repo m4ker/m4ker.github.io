@@ -174,7 +174,7 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-291" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-695" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -183,56 +183,98 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/291.html">揭开网络诈骗的迷雾(7).</a>
+      <a class="article-title" href="/695.html">清除了该死的dtajxne.exe!</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/291.html" class="article-date">
-  <time datetime="2007-09-26T07:11:37.000Z" itemprop="datePublished">2007年9月26日</time>
+      <a href="/695.html" class="article-date">
+  <time datetime="2007-12-21T22:21:24.000Z" itemprop="datePublished">2007年12月22日</time>
 </a>
       
   <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
   </div>
 
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p><span style="color: #ff0000;">本文于2007年9月26日23点11分发布在</span><a href="https://blog.foolbird.net/">www.m4ker.net/blog/</a><span style="color: #ff0000;">,此文章由maker&lt;</span><a href="mailto:m4ker@163.com"><span style="color: #ff0000;">m4ker@163.com</span></a><span style="color: #ff0000;">&gt;原创,全部属实,是本人亲身经历.</span></p>
-<p>下面给大家看的是在这个诈骗团伙的电脑上保存回来的一些文档,有些是通过手机传回来的,有些是用电子邮件传回来的.本来打算在那台电脑上装个灰鸽子进行监控的,但是卸载完卡巴和瑞星防火墙之后还没配置好灰鸽子服务端经理就回来了.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/318_1.gif" alt="1.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/319_2.gif" alt="2.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/320_3.gif" alt="3.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/321_4.gif" alt="4.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/322_5.gif" alt="5.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/323_6.gif" alt="6.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/324_7.gif" alt="7.gif"></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/325_8.gif" alt="8.gif"></p>
-<p>今天到此为止,但我的调查不会结束,接下来几天将对今天的录音进行技术处理,将于近日公布.</p>
+        <p>昨天早上在公司的电脑上感觉不太对劲, ie打开个新链接就自动关掉了, 试了好多次都不行, 感觉象是中毒了, 因为我从来不装杀毒软件的, 所以就在公司的服务器上拉过来一个安全卫士, 没想到安全卫士也一打开就关上了, 研究了半天也没研究明白是怎么回事, 后来公司陈哥发现我的电脑中毒了, 一种叫dtajxne.exe的病毒, 一种非常顽强的病毒, 最要命的是没有专杀工具.</p>
+<p>于是我和陈哥开始研究手动杀, 大概半个小时之后被陈哥清除掉了 .</p>
+<p>晚上下班去了网吧,  因为清除病毒的时候发现有autorun.inf, 我怀疑这个东西已经传到我的手机和笔记本里了,  去网吧一看果然有.  回寝室之后发现果然笔记本也中了,今天休息, 抽点时间研究了下.</p>
+<p>dtajxne.exe的症状如下:</p>
 <ul>
-<li><a href="/299.html">揭开网络诈骗的迷雾(1).</a></li>
-<li><a href="/298.html">揭开网络诈骗的迷雾(2).</a></li>
-<li><a href="/296.html">揭开网络诈骗的迷雾(3).</a></li>
-<li><a href="/295.html">揭开网络诈骗的迷雾(4).</a></li>
-<li><a href="/293.html">揭开网络诈骗的迷雾(5).</a></li>
-<li><a href="/292.html">揭开网络诈骗的迷雾(6).</a></li>
-<li><a href="/291.html">揭开网络诈骗的迷雾(7).</a></li>
-<li><a href="/290.html">揭开网络诈骗的迷雾(8).</a></li>
+<li>每个分区下都有隐藏文件”xiwiiuy.exe”和”autorun.inf”.</li>
+<li>通过任务管理器查看进程有dtajxne.exe和akpfhtq.exe</li>
+<li>很多程序, 比如杀毒软件和ie的窗口打开会被自动关闭</li>
+<li>使用msconfig命令查看系统启动时发现两项自启动项:”C:\Program Files\Common Files\System\akpfhtq.exe”与”C:\Program Files\Common Files\Microsoft Shared\dtajxne.exe”</li>
 </ul>
+<p>解决方法:</p>
+<p>在msconfig中禁用 dtajxne.exe和akpfhtq.exe无效, 在注册表中删除相关键值也无效, 病毒主程序meex.exe在windows下看不到.</p>
+<p>在网上看了很多帖子都要进入ntfsdos下进行查杀, 但不知道为什么我用光盘进入ntfsdos下还是无法访问ntfs的目录, 所以放弃了这个方法.</p>
+<p>没办法只能尝试用安装盘中的windows xpe, 在xpe下删除了”C:\Program Files\Common Files\System\”和”C:\Program Files\Common Files\Microsoft Shared\”目录中的dtajxne.exe和akpfhtq.exe,在”C:\Program Files\”下删除了meex.exe,然后进入每个分区删除隐藏文件”xiwiiuy.exe”和”autorun.inf”,接下来启动windows xp, 在注册表中搜索dtajxne.exe,akpfhtq.exe和xiwiiuy.exe,将相关键值全部清理掉,最后运行msconfig,禁用”C:\Program Files\Common Files\System\akpfhtq.exe”和”C:\Program Files\Common Files\Microsoft Shared\dtajxne.exe”,退出msconfig重启电脑,病毒清除.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/291.html" data-id="cmxeylw8j002x40v9a10n2ba0" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/695.html" data-id="cmxeylw9800ap40v976378x58" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/291.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/695.html#comments" class="article-comment-link">评论</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%88%E9%AA%97/" rel="tag">网络诈骗</a></li></ul>
+    </footer>
+  
+  </div>
+</article>
+
+
+  
+    <article id="post-692" class="article article-type-post" itemscope itemprop="blogPost">
+
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/692.html">安装pear</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      <a href="/692.html" class="article-date">
+  <time datetime="2007-12-12T22:21:24.000Z" itemprop="datePublished">2007年12月13日</time>
+</a>
+      
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+  </div>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>可以通过界面安装, <a href="http://go-pear.org/">http://go-pear.org</a>, 在php中include就可以调开始界面安装了.</p>
+<p>还可以通过php安装程序中的go-pear.bat来进行安装.</p>
+<p>按照选项进行安装,然后修改php.ini</p>
+<p>include_path &#x3D; “.;c:\php\pear\”</p>
+<p>安装完毕.</p>
+
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.foolbird.net/692.html" data-id="cmxeylw9800ai40v93ipmeqxu" class="article-share-link">分享</a>
+      
+        <a href="https://blog.foolbird.net/692.html#comments" class="article-comment-link">评论</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" rel="tag">环境配置</a></li></ul>
 
     </footer>
   
@@ -241,7 +283,7 @@
 
 
   
-    <article id="post-292" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-693" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -250,49 +292,46 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/292.html">揭开网络诈骗的迷雾(6).</a>
+      <a class="article-title" href="/693.html">windows下安装symfony</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/292.html" class="article-date">
-  <time datetime="2007-09-26T05:43:37.000Z" itemprop="datePublished">2007年9月26日</time>
+      <a href="/693.html" class="article-date">
+  <time datetime="2007-12-12T22:21:24.000Z" itemprop="datePublished">2007年12月13日</time>
 </a>
       
   <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
   </div>
 
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p><span style="color: #ff0000;">本文于2007年9月26日21点43分发布在</span><a href="https://blog.foolbird.net/">www.foolbirds.net/blog/</a><span style="color: #ff0000;">,此文章由maker&lt;</span><a href="mailto:m4ker@163.com"><span style="color: #ff0000;">m4ker@163.com</span></a><span style="color: #ff0000;">&gt;原创,全部属实,是本人亲身经历.</span></p>
-<p>下面大家看到的是这个诈骗公司用来发布诈骗信息的博客.<span style="color: #ff6600;">(单击浏览大图)</span></p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/317_zgz.gif" alt="zgz.gif"></p>
-<p><span style="color: #ff0000;">此图片经过技术处理.</span>因为公司是刚刚成立,知名度不高,还没有人上当,所以人气很低,不过没想到sohu竟然被不法分子如此利用,再次对网络感到失望.</p>
-<ul>
-<li><a href="/299.html">揭开网络诈骗的迷雾(1).</a></li>
-<li><a href="/298.html">揭开网络诈骗的迷雾(2).</a></li>
-<li><a href="/296.html">揭开网络诈骗的迷雾(3).</a></li>
-<li><a href="/295.html">揭开网络诈骗的迷雾(4).</a></li>
-<li><a href="/293.html">揭开网络诈骗的迷雾(5).</a></li>
-<li><a href="/292.html">揭开网络诈骗的迷雾(6).</a></li>
-<li><a href="/291.html">揭开网络诈骗的迷雾(7).</a></li>
-<li><a href="/290.html">揭开网络诈骗的迷雾(8).</a></li>
-</ul>
+        <p>symfony是目前为止唯一支持pear安装的php framework, 当然如果你觉得用pear比较麻烦也可以直接在官方网站<a href="http://www.symfony-project.com上下载压缩包/">http://www.symfony-project.com上下载压缩包</a>.</p>
+<p>pear下安装步骤如下 :</p>
+<p>假如本机没有 phing 包，需要先安装phing包, phing究竟是什么我也没有搞明白：</p>
+<p>&gt; pear install <a href="http://phing.info/pear/phing-current.tgz">http://phing.info/pear/phing-current.tgz</a></p>
+<p>首先把Symfony频道加入PEAR， 执行以下命令：</p>
+<p>&gt; pear channel-discover pear.symfony-project.com</p>
+<p>然后安装稳定版本symfony</p>
+<p>&gt; pear install symfony&#x2F;symfony</p>
+<p>在漫长的等待之后运行以下命令查看是否安装成功:</p>
+<p>&gt; symfony -V</p>
+<p>如果返回了版本号码,那么恭喜你,你已经安装成功了.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/292.html" data-id="cmxeylw8k003440v9e48p65w5" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/693.html" data-id="cmxeylw9800am40v91zb78gx9" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/292.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/693.html#comments" class="article-comment-link">评论</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%88%E9%AA%97/" rel="tag">网络诈骗</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" rel="tag">环境配置</a></li></ul>
 
     </footer>
   
@@ -301,7 +340,7 @@
 
 
   
-    <article id="post-293" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-691" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -310,65 +349,49 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/293.html">揭开网络诈骗的迷雾(5).</a>
+      <a class="article-title" href="/691.html">vForm ver1.3 build 20071207</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/293.html" class="article-date">
-  <time datetime="2007-09-26T05:21:35.000Z" itemprop="datePublished">2007年9月26日</time>
+      <a href="/691.html" class="article-date">
+  <time datetime="2007-12-06T22:21:24.000Z" itemprop="datePublished">2007年12月7日</time>
 </a>
       
   <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
   </div>
 
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p><span style="color: #ff0000;">本文于2007年9月26日21点21分发布在</span><a href="https://blog.foolbird.net/">www.foolbird.net/blog/</a><span style="color: #ff0000;">,此文章由maker&lt;</span><a href="mailto:m4ker@163.com"><span style="color: #ff0000;">m4ker@163.com</span></a><span style="color: #ff0000;">&gt;原创,全部属实,是本人亲身经历.</span></p>
-<p>接下来给大家发布一些我照回来的相片, 因为不敢当着别人面照,所以大家可能看不到大仙出场了.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/326_20070926234616.jpg" alt="20070926234616.jpg"></p>
-<p>这是唯一一张这个公司的经理,也就是这个诈骗团伙头目的影象,是我录象中的一个片段.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/309_26-09-07_1309.jpg" alt="26-09-07_1309.jpg"></p>
-<p>诈骗公司所在地.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/310_26-09-07_1311.jpg" alt="26-09-07_1311.jpg"></p>
-<p>进楼了,进门是电梯.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/311_26-09-07_1332.jpg" alt="26-09-07_1332.jpg"></p>
-<p>公司经理给我们讲课用的书.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/312_26-09-07_1333.jpg" alt="26-09-07_1333.jpg"></p>
-<p>公司经理给我们讲课用的书.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/313_26-09-07_1334.jpg" alt="26-09-07_1334.jpg"></p>
-<p>公司经理给我们讲课用的书.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/314_26-09-07_1335.jpg" alt="26-09-07_1335.jpg"></p>
-<p>公司标志,图片已经过处理.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/315_26-09-07_1336.jpg" alt="26-09-07_1336.jpg"></p>
-<p>我的办公位置,桌上零散放着的都是迷信书籍,是所谓经理让我学习用来写程序的.</p>
-<p><img loading="lazy" src="/wp-content/uploads/2007/09/316_26-09-07_1337.jpg" alt="26-09-07_1337.jpg"></p>
-<p>办公室.</p>
-<ul>
-<li><a href="/299.html">揭开网络诈骗的迷雾(1).</a></li>
-<li><a href="/298.html">揭开网络诈骗的迷雾(2).</a></li>
-<li><a href="/296.html">揭开网络诈骗的迷雾(3).</a></li>
-<li><a href="/295.html">揭开网络诈骗的迷雾(4).</a></li>
-<li><a href="/293.html">揭开网络诈骗的迷雾(5).</a></li>
-<li><a href="/292.html">揭开网络诈骗的迷雾(6).</a></li>
-<li><a href="/291.html">揭开网络诈骗的迷雾(7).</a></li>
-<li><a href="/290.html">揭开网络诈骗的迷雾(8).</a></li>
-</ul>
+        <p>为了简化烦琐的javascript前端验证代码,</p>
+<p>为了更好的通过w3c标准认证,</p>
+<p>Oh yeah, vForm诞生了!</p>
+<p>下载程序请直接拉到文章最后的附件部分.</p>
+<p>什么是vForm?</p>
+<p>vForm是一个php和一个javascript的结合, 再具体点说,vform由一个php类和一个javascript验证函数库组成, php的作用就是控制调用和生成javascript.</p>
+<p>为什么开发vForm?</p>
+<p>javascript验证是我们公司每个项目必须要做的工作, 为了避免反复写大量的javascript验证代码, 所以抽出了一些时间开发vForm.</p>
+<p>vForm有多方便?</p>
+<p>因为本人很懒, 所以需要程序一定要完成大部分工作.不说废话,上代码,看看vform如何完成一个表单验证. 注:需要将vform.php和vform.js放到同目录下.可以直接下载程序包,里面也有这个例子.</p>
+<figure class="highlight php-template"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br></pre></td><td class="code"><pre><span class="line"><span class="language-php"><span class="meta">&lt;?php</span></span></span><br><span class="line"><span class="language-php"><span class="comment">/**</span></span></span><br><span class="line"><span class="comment"><span class="language-php"> *   这是一个vfrom使用的一个离子.本例中为大家演示了各种验证规则</span></span></span><br><span class="line"><span class="comment"><span class="language-php"> * 的使用和同页面多表单验证的实现方法.</span></span></span><br><span class="line"><span class="comment"><span class="language-php"> */</span></span></span><br><span class="line"><span class="language-php"><span class="keyword">require_once</span>(’vform.php’);</span></span><br><span class="line"><span class="language-php"><span class="variable">$config</span>  = <span class="keyword">array</span>(</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’username’,’<span class="keyword">require</span>’,’请输入帐号’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’len’,’username’,’<span class="number">10</span>′,’帐号不能超过<span class="number">10</span>位’,’<span class="number">5</span>′,’帐号不能少于<span class="number">5</span>位’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’pass’,’<span class="keyword">require</span>’,’请输入密码’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’len’,’pass’,’<span class="number">16</span>′,’密码不能超过<span class="number">16</span>位’,’<span class="number">6</span>′,’密码不能少于<span class="number">6</span>位’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’s’,’repass’,’pass’,’两次输入的密码必须相同’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’qq’,’number’,’QQ号码必须为数字’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’len’,’qq’,’<span class="number">9</span>′,’QQ号码不能超过<span class="number">9</span>位’,’<span class="number">5</span>′,’QQ号码不能少于<span class="number">5</span>位’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’phone’,’phone’,’电话号码由-和数字组成’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’name’,’chinese’,’姓名必须是汉字’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’len’,’name’,’<span class="number">4</span>′,’这里不欢迎日本人’,’<span class="number">2</span>′,’名字太短了’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’ename’,’english’,’英文名必须是英文’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’len’,’name’,’<span class="number">25</span>′,’你是火星人么?’,’<span class="number">2</span>′,’名字太短了’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’age’,’number’,’年龄要是数字才行’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’postcode’,’postcode’,’这个是邮政编码’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’p’,’percent’,’一个百分比’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’f’,’<span class="keyword">float</span>’,’一个有理数,正负小数整数等等’),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’nc’,’nochinese’,’不能输入汉字’),</span></span><br><span class="line"><span class="language-php">);</span></span><br><span class="line"><span class="language-php"><span class="variable">$config2</span>  = <span class="keyword">array</span>(</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’username2′,’<span class="keyword">require</span>’,’请输入帐号<span class="number">2</span>′),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(”,’pass2′,’<span class="keyword">require</span>’,’请输入密码<span class="number">2</span>′),</span></span><br><span class="line"><span class="language-php">  <span class="keyword">array</span>(’s’,’repass2′,’pass2′,’两次输入的密码<span class="number">2</span>必须相同’)</span></span><br><span class="line"><span class="language-php">);</span></span><br><span class="line"><span class="language-php"><span class="variable">$vform</span>   = <span class="keyword">new</span> <span class="title function_ invoke__">vform</span>(<span class="variable">$config</span>, ‘form1′);</span></span><br><span class="line"><span class="language-php"><span class="variable">$xform</span>   = <span class="keyword">new</span> <span class="title function_ invoke__">vform</span>(<span class="variable">$config2</span>, ‘b_2′, ‘click’);</span></span><br><span class="line"><span class="language-php"><span class="meta">?&gt;</span></span><span class="language-xml"></span></span><br><span class="line"><span class="language-xml"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span> <span class="keyword">PUBLIC</span> “-//W3C//DTD <span class="keyword">XHTML</span> 1.0 <span class="keyword">Transitional</span>//EN” “http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd“&gt;</span></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;<span class="name">html</span> <span class="attr">xmlns</span>=<span class="string">”http://www.w3.org/1999/xhtml”</span> <span class="attr">xml:lang</span>=<span class="string">”en”</span> <span class="attr">lang</span>=<span class="string">”en”</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;<span class="name">head</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">http-equiv</span>=<span class="string">”Content-Type”</span> <span class="attr">content</span>=<span class="string">”text/html;</span> <span class="attr">charset</span>=<span class="string">utf-8″</span> /&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>vForm示例<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">style</span> <span class="attr">type</span>=<span class="string">”text/css”</span>&gt;</span><span class="language-css"></span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">*&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">margin</span>:<span class="number">0</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="selector-tag">body</span>,<span class="selector-tag">html</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">font</span>:<span class="number">12px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">text-align</span>:center;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-tag">h1</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">font</span>:<span class="number">36px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">font-weight</span>:bold;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">text-align</span><span class="selector-pseudo">:left</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">background</span>:<span class="number">#ccc</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">border-bottom</span>:<span class="number">2px</span> solid <span class="number">#666</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">margin-bottom</span>:<span class="number">10px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-tag">form</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">margin</span>:<span class="number">10px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-tag">img</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">border</span>:<span class="number">0</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-id">#main</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">width</span>:<span class="number">275px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">margin</span>:<span class="number">0</span> auto;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">text-align</span><span class="selector-pseudo">:left</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-id">#main</span> <span class="selector-tag">p</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">text-align</span><span class="selector-pseudo">:right</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">padding</span>:<span class="number">2px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-class">.text</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">width</span>:<span class="number">150px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">background</span>:<span class="number">#eee</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">border</span>:<span class="number">1px</span> solid <span class="number">#666</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml"><span class="selector-class">.botton</span>&#123;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">width</span>:<span class="number">75px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">color</span>:<span class="number">#fff</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">font-weight</span>:bold;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">background</span>:<span class="number">#555</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">border</span>:<span class="number">1px</span> solid <span class="number">#000</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">  <span class="attribute">padding</span>:<span class="number">2px</span>;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">&#125;</span></span></span><br><span class="line"><span class="language-css"><span class="language-xml">    </span><span class="tag">&lt;/<span class="name">style</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"></span><span class="language-php"><span class="meta">&lt;?=</span><span class="variable">$vform</span>-&gt;<span class="title function_ invoke__">p</span>();<span class="meta">?&gt;</span></span><span class="language-xml"></span></span><br><span class="line"><span class="language-xml"></span><span class="language-php"><span class="meta">&lt;?=</span><span class="variable">$xform</span>-&gt;<span class="title function_ invoke__">p</span>(<span class="literal">true</span>);<span class="meta">?&gt;</span></span><span class="language-xml"></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;/<span class="name">head</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;<span class="name">body</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">h1</span>&gt;</span>vForm示例<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">div</span> <span class="attr">id</span>=<span class="string">’main’</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">’http://www.m4ker.net’</span> <span class="attr">method</span>=<span class="string">’get’</span> <span class="attr">id</span>=<span class="string">’form1′</span> &gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>帐号:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’username’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’username’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>密码:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’pass’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’pass’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>重复密码:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’repass’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’repass’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>电话号码:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’phone’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’phone’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>QQ号码:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’qq’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’qq’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>姓名:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’name’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’name’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>英文名:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’ename’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’ename’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>年龄:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’age’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’age’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>邮政编码:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’postcode’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’postcode’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>百分比:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’p’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’p’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>有理数:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’f’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’f’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>非汉字:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’nc’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’nc’</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">’submit’</span> <span class="attr">value</span>=<span class="string">’验证’</span> <span class="attr">class</span>=<span class="string">’botton’</span> <span class="attr">id</span>=<span class="string">’b_1′</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">’http://www.m4ker.net’</span> <span class="attr">method</span>=<span class="string">’get’</span> <span class="attr">id</span>=<span class="string">’form2′</span> &gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>帐号2:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’username’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’username2′</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>密码2:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’pass’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’pass2′</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">b</span>&gt;</span>重复密码2:<span class="tag">&lt;/<span class="name">b</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">name</span>=<span class="string">’repass’</span> <span class="attr">class</span>=<span class="string">’text’</span> <span class="attr">id</span>=<span class="string">’repass2′</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">’submit’</span> <span class="attr">value</span>=<span class="string">’验证’</span> <span class="attr">class</span>=<span class="string">’botton’</span> <span class="attr">id</span>=<span class="string">’b_2′</span> /&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">p</span>&gt;</span><span class="tag">&lt;<span class="name">a</span> <span class="attr">href</span>=<span class="string">”http://validator.w3.org/check?uri</span>=<span class="string">referer”</span>&gt;</span><span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">”http://www.w3.org/Icons/valid-xhtml10”</span> <span class="attr">alt</span>=<span class="string">”Valid</span> <span class="attr">XHTML</span> <span class="attr">1.0</span> <span class="attr">Transitional</span>” <span class="attr">height</span>=<span class="string">”31″</span> <span class="attr">width</span>=<span class="string">”88″</span> /&gt;</span><span class="tag">&lt;/<span class="name">a</span>&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;/<span class="name">body</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span></span><br></pre></td></tr></table></figure>
+
+<p>Ok了, 一点javascript都不需要.更详细的使用方法就需要大家自己发掘了.</p>
+<p>附件:<a href="/wp-content/uploads/2007/12/vform_ver1_3_build_20071207.zip">vform ver1.3 bulid 20071207</a></p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/293.html" data-id="cmxeylw8l003a40v9hi5nhqce" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/691.html" data-id="cmxeylw9700af40v99uq5hgfv" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/293.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/691.html#comments" class="article-comment-link">评论</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%88%E9%AA%97/" rel="tag">网络诈骗</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/JavaScript/" rel="tag">JavaScript</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
 
     </footer>
   
@@ -377,7 +400,7 @@
 
 
   
-    <article id="post-295" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-700" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -386,200 +409,53 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/295.html">揭开网络诈骗的迷雾(4).</a>
+      <a class="article-title" href="/700.html">SaBlog-X1.6 -&gt; WordPress 2.2.3 数据完美转移.</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/295.html" class="article-date">
-  <time datetime="2007-09-26T04:22:30.000Z" itemprop="datePublished">2007年9月26日</time>
+      <a href="/700.html" class="article-date">
+  <time datetime="2007-11-17T22:26:51.000Z" itemprop="datePublished">2007年11月18日</time>
 </a>
       
   <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
   </div>
 
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <div>
-
-<p><span style="color: #ff0000;">本文于2007年9月26日20点22分发布在</span><a href="https://blog.foolbird.net/">www.foolbird.net/</a><span style="color: #ff0000;">,此文章由maker&lt;</span><a href="mailto:m4ker@163.com"><span style="color: #ff0000;">m4ker@163.com</span></a><span style="color: #ff0000;">&gt;原创,全部属实,是本人亲身经历.</span></p>
-<p>昨天晚上回去和朋友说了一天的见闻和我的想法, 他劝我还是不要乱搞, 担心会遭到报复, 或者如果他们有后台就麻烦了, 其实我也这么想, 因为简历上留下了我的联系方式.其实我的并没有什么, 但是还有我家里的电话.所以我想大不了今天去拿走就好了.</p>
-<p>今天一大早, 犹豫再三, 是报案,或者不去了还是去拿到证据和我的简历再走? 最后还是决定先去公司找简历, 然后搜集一些证据, 然后想办法帮她们几个人脱身再搞跨这帮骗子.</p>
-<p>于是装做什么都不知道又去了公司, 他说今天要给我们讲奇门盾甲如何排盘, 方便我以后写相关的程序, 然后滔滔不绝的讲起来, 其实和昨天临下班一样,但是这次我把手机的录象功能打开了,我想这可以当作是证据吧.</p>
-<p>在讲的过程中有来了一个应聘的, 后来听经理和那个招聘的女的的对话了解他们可能是在工学院贴了招聘广告. 于是他和我们一起来听经理给我们讲所谓的理论. 其中有来了两个人, 一个男地据说是经理的朋友, 硕士生导师, 另外一个女的是他的学生, 今天来给公司重新弄下网络, 再装一些办公软件.</p>
-<p>这样一直听他讲到10点多, 然后要求我们来排今天中午的奇门盘, 其实我什么也没听, 一直再和其他几个人沟通, 用笔, 还有手机, 我用手机打了信息给那个新来的看, 告诉他这是个诈骗团伙,让他尽快离开.还和另外一个女的说了一些关于工作的事, 并说明了我的意图, 要她帮我拿到公司的QQ群号和公司用来宣传预测信息的博客地址, 因为这两天她和那个招聘我的女的走的很进, 很受重视. 为了方便脱身在他讲的时候我还故意问了他中午可不可以出去, 我说我女朋友中午的火车, 我去送站. 他没说什么, 算是同意了吧.</p>
-<p>没过多一会那个同事就把博客地址和QQ群号给了我, 一起的还有博客的密码.那个新来的再和经理谈过几句话之后就离开了.然后我以去火车站送女朋友为由就离开了公司, 只奔市公安局.</p>
-<p>去了之后发现原来公安局并没有想象中的那么好, 接待的民警态度不是很好, 好不容易到了网络检查科, 真是让人大失所望, 根本就不象那种可以给予厚望的部门.</p>
-<p>然后我和他们中一个年纪比较大的说了一下情况, 但是他的表现很冷淡, 于是另外一名警察插话,他的意思是让我先回公司干, 等掌握了他们的情况再联系警方.</p>
-<p>我晕,无间道啊? 我很清楚, 国内没有针对线人的相关法律制度, 所以说帮他们做这个是没有任何保障的. 我满口答应,然后他们做了些记录把我打发走了.</p>
-<p>我第一次对我们人民的公仆感到如此的失望.</p>
-<p>之后我接通了守望都市的电话,向他们反映了情况,那边只是要我等电话.我一想可能完了,因为电视节目是要收视率的,如果他们觉得这个新闻没有价值,那是不可能进行调查报道的.</p>
-<p>于是我还是决定回去, 我想尽我最大的努力把她们几个带离那里, 不希望她们误入歧途.</p>
-<p>下午回去又听经理讲了几个小时的所谓的理论,我都快疯掉了,3点半的时候他说要我们先休息休息,自己研究研究,于是我在那里坐着看新闻,因为我不想再碰一点关于这个公司的事情了.</p>
-<p>下午4点, 经理找我谈话, 说别人都在研究奇门盘而我在看新闻, 我说程序员应该了解一些硬件信息. 于是他火了, 说我们这样的人都没几个钱, 说我狂妄, 我心里正不爽呢, 此时心生一计, 将计就机, “你出来挣几年钱你就这么说我? “ 他回答”我开公司五年了” 我说”我高中就给别人写程序了” 然后他就火了 “你有能耐就别在这里干了.” 于是我退开门, 潇洒的走出了公司的大门.</p>
-<p>很遗憾最后没有能帮上她们, 但起码保全了自己吧, 如果我无声无息的消失了一定会引起他的怀疑, 这样的话就算简历还在他那里遭到报复的几率也很小, 因为他根本不知道我做了什么.</p>
-<p>我昨天写的程序和我留在电脑上的所有信息昨天晚上就被我清理掉了, 而且除了简历上的信息再也没有透露给他们任何的信息.</p>
-<p>我现在手上还有他们一些资料, 还有几段录音,而且还给一个同事留了QQ号码, 如果有一天他们真的做大了, 他们的末日也就到了.</p>
-<p>接下来几篇文章我会为大家展示我所得到的一些资料和数据,请大家耐心等候下文.</p>
-<ul>
-<li><a href="/299.html">揭开网络诈骗的迷雾(1).</a></li>
-<li><a href="/298.html">揭开网络诈骗的迷雾(2).</a></li>
-<li><a href="/296.html">揭开网络诈骗的迷雾(3).</a></li>
-<li><a href="/295.html">揭开网络诈骗的迷雾(4).</a></li>
-<li><a href="/293.html">揭开网络诈骗的迷雾(5).</a></li>
-<li><a href="/292.html">揭开网络诈骗的迷雾(6).</a></li>
-<li><a href="/291.html">揭开网络诈骗的迷雾(7).</a></li>
-<li><a href="/290.html">揭开网络诈骗的迷雾(8).</a></li>
-</ul>
+        <p><span style="color: #ff0000;"> 因为有很多的朋友向我要 sablog转wordpress 的程序, 但由于我当初写的程序只处理了数据, 而图片缩略图是用acdsee转的, 所以如果大家想进行数据转移可能需要等一阵子, 我有时间会完善一下程序然后发给大家.  - 08.4.19</span></p>
+<p><span style="color: #ff0000;"> 全自动的转换程序已于昨晚完工, 现在是测试阶段, 预计在这周之内可以发出来. - 08.4.22</span></p>
+<p><span style="color: #ff0000;">转换程序已经发上来了, 地址: <a href="http://www.foolbird.net/?p=738">http://www.foolbird.net/?p=738</a> , 最近要换空间, 地址可能会变, 大家可以在标签里找关键字 “转换程序”. - 08.4.24</span></p>
+<p>Sunday, November 18th, 2007</p>
+<p>写了2天的代码,终于把数据全转移过来了,但是程序还没有完全完成,生成缩略图是我用ACDSEE完成的.</p>
+<p>WordPress真是个好东西,也是个奇怪的东西,我花了整整一天的时间研究它的数据库结构,这种结构让我很难理解,但它的确做到了很多程序做不到的事情,这一点很值得我们学习.</p>
+<p>下面来说一说进行转移的具体步骤吧.</p>
+<p>1.移动附件</p>
+<p>2.生成缩略图</p>
+<p>3.导入分类<br>categories -&gt; category</p>
+<p>4.导入附件<br>attachments -&gt; posts<br>-&gt; postmeta</p>
+<p>5.导入文章<br>articles -&gt; posts<br>-&gt; post2cat</p>
+<p>6.修改附件所属文章<br>posts.parent_id</p>
+<p>修改文章guid<br>post.guid</p>
+<p>7.导入评论<br>comments -&gt; comment</p>
+<p>8.导入链接<br>links -&gt; link<br>-&gt; link2cat</p>
+<p>这些全部都做完之后基本上就OK了,就是本站现在这个效果.</p>
+<p>程序写完可能会发到网上,这个我还很犹豫,因为我还是很舍不得sablog的,我不希望sablog用户都跑来用wordpress,但无论怎样,如果您需要我的帮助,还是可以联系我的.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/295.html" data-id="cmxeylw8k003640v9dy9y8wog" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/700.html" data-id="cmxeylw9800as40v9gfoc4s1z" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/295.html#comments" class="article-comment-link">评论</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%88%E9%AA%97/" rel="tag">网络诈骗</a></li></ul>
-
-    </footer>
-  
-  </div>
-</article>
-
-
-  
-    <article id="post-296" class="article article-type-post" itemscope itemprop="blogPost">
-
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/296.html">揭开网络诈骗的迷雾(3).</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-meta">
-      <a href="/296.html" class="article-date">
-  <time datetime="2007-09-26T03:25:18.000Z" itemprop="datePublished">2007年9月26日</time>
-</a>
-      
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
-  </div>
-
-    </div>
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p><span style="color: #ff0000;">本文于2007年9月26日19点25分发布在<a href="https://blog.foolbird.net/">www.foolbird.net/</a>,此文章由maker&lt;<a href="mailto:m4ker@163.com"><span style="color: #ff0000;">m4ker@163.com</span></a><span style="color: #ff0000;">&gt;原创,全部属实,是本人亲身经历.</span></span></p>
-<p>接下来我给大家介绍一个关于网络诈骗的典型案例.</p>
-<p>也就是前段时间的”带头大哥”事件.</p>
-<p>不清楚大家对股市有多少了解, 今年股市特别好, 前所未有的牛市, 上证指数率创新高. 其实说白了, 只要今年买股票的人不是白痴或者傻子都能赚到钱, 当然5.30除外, 其实一切都是国家政策控制的, 所以有很多的骗子就趁机以”股神”的名义出来骗钱, 又是培训, 又是预测.</p>
-<p>“带头大哥”就是这类人的典型, 我不多说, 大家看各媒体的相关报道.</p>
-<p><a href="http://news.163.com/07/0516/11/3EK2575J0001218K.html">“带头大哥”：我如何成为股神</a></p>
-<div>[涉嫌敛财700万被警方被控制](http://finance.sina.com.cn/blank/dtdg.shtml)</div>
-<div></div>
-<div>[股市“带头大哥”被警方调查_腾讯证券频道 ](http://stock1.finance.qq.com/zt/2007/dtdg/)</div>
-<div></div>
-<div>[带头大哥热的冷思考_网易财经](http://money.163.com/special/002525K5/dtdg02.html)</div>
-<div></div>
-<div>太多不发了,百度上有得是.</div>
-<div></div>
-<div>下面我来用一组数字来揭开所谓股票预测的骗局.</div>
-<div></div>
-<div>这里假设我拿1000元来买股票,而假设这种预测每天都能保证我买到涨幅1%的股票.请看下面的数据.</div>
-<div></div>
-<div>第1天的本利总和: 1000*101%=1010
-第2天的本利总和: 1010*101%=1020.1
-第3天的本利总和: 1020.1*101%=1030.301
-第4天的本利总和: 1030.301*101%=1040.60401
-第5天的本利总和: 1040.60401*101%=1051.0100501</div>
-<div>...</div>
-<div>第9天的本利总和: 1082.85670562808*101%=1093.6852726843608
-第10天的本利总和: 1093.6852726843608*101%=1104.6221254112044
-第11天的本利总和: 1104.6221254112044*101%=1115.6683466653164</div>
-<div>...</div>
-<div>第29天的本利总和: 1321.2909668982508*101%=1334.5038765672334
-第30天的本利总和: 1334.5038765672334*101%=1347.8489153329058
-第31天的本利总和: 1347.8489153329058*101%=1361.3274044862348</div>
-<div>...</div>
-<div>第59天的本利总和: 1780.9005965729745*101%=1798.7096025387043
-第60天的本利总和: 1798.7096025387043*101%=1816.6966985640913
-第61天的本利总和: 1816.6966985640913*101%=1834.8636655497323</div>
-<div>...</div>
-<div>第99天的本利总和: 2651.518311363129*101%=2678.0334944767605
-第100天的本利总和: 2678.0334944767605*101%=2704.813829421528
-第101天的本利总和: 2704.813829421528*101%=2731.8619677157435
-...</div>
-<div>第199天的本利总和: 7171.863397539401*101%=7243.582031514796
-第200天的本利总和: 7243.582031514796*101%=7316.0178518299435
-第201天的本利总和: 7316.0178518299435*101%=7389.178030348243</div>
-<div>...</div>
-<div>第299天的本利总和: 19398.555300386637*101%=19592.540853390503
-第300天的本利总和: 19592.540853390503*101%=19788.466261924408
-第301天的本利总和: 19788.466261924408*101%=19986.35092454365</div>
-<div>...</div>
-<div>第364天的本利总和: 37038.95140955514*101%=37409.34092365069
-第365天的本利总和: 37409.34092365069*101%=37783.4343328872
-第366天的本利总和: 37783.4343328872*101%=38161.268676216074</div>
-<div>...</div>
-<div>一年赚37783-1000=36783元,想必已经超过很多人的工资了吧? 别大惊小怪, 不可思议的才刚刚开始.</div>
-<div>...</div>
-<div>第729天的本利总和: 1399458.7883419301*101%=1413453.3762253495
-第730天的本利总和: 1413453.3762253495*101%=1427587.909987603</div>
-<div></div>
-<div>如果你看完这两个结果还能很平静, 那么请拉回上一个页面.</div>
-<div>[php]这里假设我拿1000元来买股票,而假设这种预测每天都能保证我买到涨幅1%的股票.[/php]</div>
-<div>也就是说1000元在2年后翻了1400多倍,那岂不是每个人都能成为超级富翁了?</div>
-<div></div>
-<div>那假如所谓带头大哥真有这种本事,那何必还去收区区几千员的会员费呢?如果你工作一秒钟能赚200元,地上有100元你会花几秒钟去把它捡起来么?</div>
-<div></div>
-<div>下面是推断以上结论所用到的javascript代码,大家可以保存为.html格式运行查看全部数据.</div>
-<div>[php]&lt;script&gt;
-s = 1000;//定义本金
-d = 365*2;//定义天数
-for(i=1;i&lt;=d;i++){
-a=s;
-s=s*1.01;
-document.write("第"+i+"天的本利总和: "+a+"*101%="+s+"&lt;br&gt;");
-}</div>
-<div>&lt;/script&gt;
-[/php]</div>
-<div></div>
-<div>这篇就写这么多,请看下文.</div>
-<div></div>
-
-<ul>
-<li><a href="/299.html">揭开网络诈骗的迷雾(1).</a></li>
-<li><a href="/298.html">揭开网络诈骗的迷雾(2).</a></li>
-<li><a href="/296.html">揭开网络诈骗的迷雾(3).</a></li>
-<li><a href="/295.html">揭开网络诈骗的迷雾(4).</a></li>
-<li><a href="/293.html">揭开网络诈骗的迷雾(5).</a></li>
-<li><a href="/292.html">揭开网络诈骗的迷雾(6).</a></li>
-<li><a href="/291.html">揭开网络诈骗的迷雾(7).</a></li>
-<li><a href="/290.html">揭开网络诈骗的迷雾(8).</a></li>
-</ul>
-
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/296.html" data-id="cmxeylw8l003g40v94waq9vlv" class="article-share-link">分享</a>
-      
-        <a href="https://blog.foolbird.net/296.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/700.html#comments" class="article-comment-link">评论</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E8%AF%88%E9%AA%97/" rel="tag">网络诈骗</a></li></ul>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Sablog/" rel="tag">Sablog</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/WordPress/" rel="tag">WordPress</a></li></ul>
 
     </footer>
   
@@ -590,7 +466,7 @@ document.write("第"+i+"天的本利总和: "+a+"*101%="+s+"&lt;br&gt;");
   
   
     <nav id="page-nav">
-      <a class="extend prev" rel="prev" href="/page/21/">&lsaquo; 上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/20/">20</a><a class="page-number" href="/page/21/">21</a><span class="page-number current">22</span><a class="page-number" href="/page/23/">23</a><a class="page-number" href="/page/24/">24</a><span class="space">&hellip;</span><a class="page-number" href="/page/28/">28</a><a class="extend next" rel="next" href="/page/23/">下一页 &rsaquo;</a>
+      <a class="extend prev" rel="prev" href="/page/21/">&lsaquo; 上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/20/">20</a><a class="page-number" href="/page/21/">21</a><span class="page-number current">22</span><a class="page-number" href="/page/23/">23</a><a class="page-number" href="/page/24/">24</a><span class="space">&hellip;</span><a class="page-number" href="/page/29/">29</a><a class="extend next" rel="next" href="/page/23/">下一页 &rsaquo;</a>
     </nav>
   
 
@@ -660,7 +536,7 @@ document.write("第"+i+"天的本利总和: "+a+"*101%="+s+"&lt;br&gt;");
         
           <li class="category-list-item">
             <a class="category-list-link" href="/categories/%E6%97%85%E8%A1%8C/">旅行</a>
-            <span class="category-list-count">30</span>
+            <span class="category-list-count">36</span>
           </li>
         
           <li class="category-list-item">
@@ -682,7 +558,7 @@ document.write("第"+i+"天的本利总和: "+a+"*101%="+s+"&lt;br&gt;");
   <div class="widget-wrap">
     <h3 class="widget-title">内容归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
     </div>
   </div>
 

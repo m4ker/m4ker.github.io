@@ -174,7 +174,7 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-725" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-781" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -183,96 +183,15 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/725.html">CentOS+Apache+PHP+MYSQL+Python+Trac</a>
+      <a class="article-title" href="/781.html">工作不是生活的全部</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/725.html" class="article-date">
-  <time datetime="2008-04-15T20:39:06.000Z" itemprop="datePublished">2008年4月16日</time>
-</a>
-      
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
-  </div>
-
-    </div>
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>这个是我给公司配服务器时候做的记录, 先占个位置, 以后补全.</p>
-<h1 id="CentOS-4-5"><a href="#CentOS-4-5" class="headerlink" title="CentOS 4.5"></a>CentOS 4.5</h1><p>操作系统用的是CentOS 4.5 , 主要是因为CentOS不会有版权问题.</p>
-<h1 id=""><a href="#" class="headerlink" title=""></a></h1><h1 id="MYSQL-5-0-5la"><a href="#MYSQL-5-0-5la" class="headerlink" title="MYSQL 5.0.5la"></a>MYSQL 5.0.5la</h1><h1 id="-1"><a href="#-1" class="headerlink" title=""></a></h1><h1 id="root-localhost"><a href="#root-localhost" class="headerlink" title="root@localhost"></a><a href="mailto:root@localhost">root@localhost</a></h1><h1 id="-2"><a href="#-2" class="headerlink" title=""></a></h1><p>shell&gt; groupadd mysql<br>shell&gt; useradd -g mysql mysql<br>…<br>shell&gt; .&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;mysql<br>shell&gt; make<br>shell&gt; make install<br>shell&gt; cp support-files&#x2F;my-medium.cnf &#x2F;etc&#x2F;my.cnf<br>shell&gt; cd &#x2F;usr&#x2F;local&#x2F;mysql<br>shell&gt; chown -R mysql .<br>shell&gt; chgrp -R mysql .<br>shell&gt; bin&#x2F;mysql_install_db –user&#x3D;mysql<br>shell&gt; chown -R root .<br>shell&gt; chown -R mysql var<br>shell&gt; bin&#x2F;mysqld_safe –user&#x3D;mysql &amp;</p>
-<p>#echo &#039;&#x2F;usr&#x2F;local&#x2F;mysql&#x2F;bin&#x2F;mysqld_safe –user&#x3D;mysql &amp;&#039; &gt;&gt; &#x2F;etc&#x2F;rc.local</p>
-<p>Apache没有用2.2, 而是用了2.0, 比较稳定也足够用.</p>
-<h1 id="-3"><a href="#-3" class="headerlink" title=""></a></h1><h1 id="APACHE-2-0-63"><a href="#APACHE-2-0-63" class="headerlink" title="APACHE 2.0.63"></a>APACHE 2.0.63</h1><h1 id="-4"><a href="#-4" class="headerlink" title=""></a></h1><h1 id="DocumentRoot-usr-local-apache2-htdocs"><a href="#DocumentRoot-usr-local-apache2-htdocs" class="headerlink" title="DocumentRoot &#x2F;usr&#x2F;local&#x2F;apache2&#x2F;htdocs"></a>DocumentRoot &#x2F;usr&#x2F;local&#x2F;apache2&#x2F;htdocs</h1><h1 id="-5"><a href="#-5" class="headerlink" title=""></a></h1><p>shell&gt; .&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;apache2 –enable-dav –enable-dav-fs –enable-so –enable-rewrite<br>shell&gt; make<br>shell&gt; make install</p>
-<h1 id="-6"><a href="#-6" class="headerlink" title=""></a></h1><h1 id="PHP-5-2-5"><a href="#PHP-5-2-5" class="headerlink" title="PHP 5.2.5"></a>PHP 5.2.5</h1><h1 id="-7"><a href="#-7" class="headerlink" title=""></a></h1><p>shell&gt; .&#x2F;configure –with-apxs2&#x3D;&#x2F;usr&#x2F;local&#x2F;apache2&#x2F;bin&#x2F;apxs –with-mysql&#x3D;&#x2F;usr&#x2F;local&#x2F;mysql –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;php5</p>
-<p>shell&gt; make<br>shell&gt; make install<br>shell&gt; cp php.ini-dist &#x2F;usr&#x2F;local&#x2F;php5&#x2F;lib&#x2F;php.ini</p>
-<p>shell&gt; vim &#x2F;usr&#x2F;local&#x2F;apache2&#x2F;conf&#x2F;httpd.conf</p>
-<p>AddType application&#x2F;x-httpd-php .php<br>AddType application&#x2F;x-httpd-php-source .phps</p>
-<p>DirectoryIndex index.php index.html index.htm</p>
-<p>AllowOverride All</p>
-<p>&#x2F;etc&#x2F;rc.d&#x2F;rc5.d&#x2F;S97lamp</p>
-<p>&#x2F;usr&#x2F;local&#x2F;mysql&#x2F;bin&#x2F;mysqld_safe –user&#x3D;mysql &amp;<br>&#x2F;usr&#x2F;local&#x2F;apache2&#x2F;bin&#x2F;apachectl start</p>
-<p>下面这些东西是给php提供gd支持的.</p>
-<h1 id="-8"><a href="#-8" class="headerlink" title=""></a></h1><h1 id="zlib-1-2-3"><a href="#zlib-1-2-3" class="headerlink" title="zlib 1.2.3"></a>zlib 1.2.3</h1><h1 id="freetype-2-1-10"><a href="#freetype-2-1-10" class="headerlink" title="freetype 2.1.10"></a>freetype 2.1.10</h1><h1 id="libpng-1-2-25"><a href="#libpng-1-2-25" class="headerlink" title="libpng 1.2.25"></a>libpng 1.2.25</h1><h1 id="jpeg-6b"><a href="#jpeg-6b" class="headerlink" title="jpeg-6b"></a>jpeg-6b</h1><h1 id="gd-2-0-33"><a href="#gd-2-0-33" class="headerlink" title="gd 2.0.33"></a>gd 2.0.33</h1><h1 id="-9"><a href="#-9" class="headerlink" title=""></a></h1><p>tar zxvf zlib-1.2.3.tar.gz<br>cd zlib-1.2.3<br>.&#x2F;configure<br>make<br>make install</p>
-<p>tar zxvf freetype-2.1.10.tar.gz<br>cd freetype-2.1.10<br>.&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;modules&#x2F;freetype<br>make<br>make install</p>
-<p>tar zxvf libpng-1.2.8-config.tar.gz<br>cd libpng-1.2.8-config<br>.&#x2F;configure<br>make<br>make install</p>
-<p>tar zxvf jpegsrc.v6b.tar.gz<br>cd jpeg-6b<br>.&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;modules&#x2F;jpeg6 –enable-shared –enable-static<br>make<br>make install</p>
-<p>tar zxvf gd-2.0.33.tar.gz<br>cd gd-2.0.33<br>.&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;modules&#x2F;gd –with-jpeg&#x3D;&#x2F;usr&#x2F;local&#x2F;modules&#x2F;jpeg6 –with-png –with-zlib –with-freetype&#x3D;&#x2F;usr&#x2F;local&#x2F;modules&#x2F;freetype<br>make<br>make install</p>
-<p>先把目录建了, 要不编译的时候会找不到文件夹.</p>
-<h1 id="mkdir-jpeg6"><a href="#mkdir-jpeg6" class="headerlink" title="mkdir jpeg6"></a>mkdir jpeg6</h1><h1 id="mkdir-jpeg6-include"><a href="#mkdir-jpeg6-include" class="headerlink" title="mkdir jpeg6&#x2F;include"></a>mkdir jpeg6&#x2F;include</h1><h1 id="mkdir-jpeg6-lib"><a href="#mkdir-jpeg6-lib" class="headerlink" title="mkdir jpeg6&#x2F;lib"></a>mkdir jpeg6&#x2F;lib</h1><h1 id="mkdir-jpeg6-bin"><a href="#mkdir-jpeg6-bin" class="headerlink" title="mkdir jpeg6&#x2F;bin"></a>mkdir jpeg6&#x2F;bin</h1><h1 id="mkdir-jpeg6-man"><a href="#mkdir-jpeg6-man" class="headerlink" title="mkdir jpeg6&#x2F;man"></a>mkdir jpeg6&#x2F;man</h1><h1 id="mkdir-jpeg6-man-man1"><a href="#mkdir-jpeg6-man-man1" class="headerlink" title="mkdir jpeg6&#x2F;man&#x2F;man1"></a>mkdir jpeg6&#x2F;man&#x2F;man1</h1><p>shell&gt; .&#x2F;configure –with-apxs2&#x3D;&#x2F;usr&#x2F;local&#x2F;apache2&#x2F;bin&#x2F;apxs –with-mysql&#x3D;&#x2F;usr&#x2F;local&#x2F;mysql –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;php5 –with-iconv –with-mbstring –enable-mbstring –with-jpeg-dir&#x3D;&#x2F;usr&#x2F;local&#x2F;jpeg6&#x2F; –with-zlib –with-png –with-freetype-dir&#x3D;&#x2F;usr&#x2F;local&#x2F;freetype&#x2F; –with-gd&#x3D;&#x2F;usr&#x2F;local&#x2F;gd&#x2F;</p>
-<h1 id="-10"><a href="#-10" class="headerlink" title=""></a></h1><h1 id="Subversion-1-4-6"><a href="#Subversion-1-4-6" class="headerlink" title="Subversion 1.4.6"></a>Subversion 1.4.6</h1><h1 id="-11"><a href="#-11" class="headerlink" title=""></a></h1><p>shell&gt;.&#x2F;configure –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;subversion</p>
-<p>一开始打算用mysql来存放账号密码的, 建好了数据表但是没有用.</p>
-<p>CREATE DATABASE <code>svn</code>;<br>CREATE TABLE <code>user</code> (<br><code>username</code> varchar(25) collate utf8_unicode_ci NOT NULL default ‘’,<br><code>passwd</code> varchar(25) collate utf8_unicode_ci NOT NULL default ‘’,<br><code>groups</code> varchar(25) collate utf8_unicode_ci NOT NULL default ‘’,<br>PRIMARY KEY (<code>username</code>),<br>KEY <code>groups</code> (<code>groups</code>)<br>) ENGINE&#x3D;MyISAM DEFAULT CHARSET&#x3D;utf8 COLLATE&#x3D;utf8_unicode_ci;</p>
-<h1 id="-12"><a href="#-12" class="headerlink" title=""></a></h1><h1 id="mod-python-3-3-1"><a href="#mod-python-3-3-1" class="headerlink" title="mod_python 3.3.1"></a>mod_python 3.3.1</h1><h1 id="-13"><a href="#-13" class="headerlink" title=""></a></h1><p>.&#x2F;configure –with-apxs&#x3D;&#x2F;usr&#x2F;local&#x2F;apache2&#x2F;bin&#x2F;apx<br>make<br>make install</p>
-<h1 id="-14"><a href="#-14" class="headerlink" title=""></a></h1><h1 id="clearsilver-0-10-5"><a href="#clearsilver-0-10-5" class="headerlink" title="clearsilver-0.10.5"></a>clearsilver-0.10.5</h1><h1 id="-15"><a href="#-15" class="headerlink" title=""></a></h1><p>shell&gt;.&#x2F;configure –disable-apache –disable-csharp –disable-ruby –prefix&#x3D;&#x2F;usr&#x2F;local&#x2F;clearsliver –with-python</p>
-<p>shell&gt;make</p>
-<p>shell&gt;make install</p>
-<p>shell&gt;cd python&#x2F;</p>
-<p>PYTHON_SITE&#x3D;&#039;python -C <br>“import sys; print [path for path in sys.path if path.find(&#039;site-packages&#039;) !&#x3D; -1][0]”&#039;</p>
-<p>shell&gt;python setup.py install</p>
-<h1 id="-16"><a href="#-16" class="headerlink" title=""></a></h1><h1 id="mysql-python-1-2-2"><a href="#mysql-python-1-2-2" class="headerlink" title="mysql-python 1.2.2"></a>mysql-python 1.2.2</h1><h1 id="-17"><a href="#-17" class="headerlink" title=""></a></h1><p>set.cfg<br>修改mysql_config绝对路径<br>安全线程-&gt;false<br>shell&gt;python setup.py build<br>shell&gt;puthon setup.py install</p>
-<h1 id="-18"><a href="#-18" class="headerlink" title=""></a></h1><h1 id="trac-0-11b2"><a href="#trac-0-11b2" class="headerlink" title="trac 0.11b2"></a>trac 0.11b2</h1><h1 id="-19"><a href="#-19" class="headerlink" title=""></a></h1><h1 id="tar-zxvf-trac-0-10-4-tar-gz"><a href="#tar-zxvf-trac-0-10-4-tar-gz" class="headerlink" title="tar zxvf trac-0.10.4.tar.gz"></a>tar zxvf trac-0.10.4.tar.gz</h1><h1 id="python-setup-py-install"><a href="#python-setup-py-install" class="headerlink" title="python .&#x2F;setup.py install"></a>python .&#x2F;setup.py install</h1><h1 id="trac-admin-usr-local-trac-order-initenv-usr-loca-trac-目录会自动创建"><a href="#trac-admin-usr-local-trac-order-initenv-usr-loca-trac-目录会自动创建" class="headerlink" title="trac-admin &#x2F;usr&#x2F;local&#x2F;trac&#x2F;order initenv    (&#x2F;usr&#x2F;loca&#x2F;trac 目录会自动创建)"></a>trac-admin &#x2F;usr&#x2F;local&#x2F;trac&#x2F;order initenv    (&#x2F;usr&#x2F;loca&#x2F;trac 目录会自动创建)</h1><p>#Project Name [My Project]&gt; test<br>#Database connection string [sqlite:db&#x2F;trac.db]&gt; mysql:&#x2F;&#x2F;trac:trac@localhost&#x2F;trac  &#x2F;&#x2F;前面创建数据库所用的到信息<br>#Repository type [svn]&gt;     &#x2F;&#x2F;这里为空,直接回车<br>#Path to repository [&#x2F;path&#x2F;to&#x2F;repos]&gt; &#x2F;var&#x2F;svn&#x2F;order   &#x2F;&#x2F;SVN仓库地址</p>
-<p>&lt;Location &#x2F;trac&gt;<br>SetHandler mod_python<br>PythonHandler trac.web.modpython_frontend<br>PythonOption TracEnvParentDir &#x2F;usr&#x2F;local&#x2F;trac<br>SetEnv PYTHON_EGG_CACHE &#x2F;tmp<br>PythonOption TracUriRoot &#x2F;trac<br>AuthType Basic<br>AuthName “test&#039;s trac”<br>AuthUserFile &#x2F;var&#x2F;svn&#x2F;passwd<br>Require valid-user<br></Location></p>
-
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/725.html" data-id="cmxeylw9a00b440v90l2oaabr" class="article-share-link">分享</a>
-      
-        <a href="https://blog.foolbird.net/725.html#comments" class="article-comment-link">评论</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" rel="tag">环境配置</a></li></ul>
-
-    </footer>
-  
-  </div>
-</article>
-
-
-  
-    <article id="post-724" class="article article-type-post" itemscope itemprop="blogPost">
-
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/724.html">说说现在的办公环境</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-meta">
-      <a href="/724.html" class="article-date">
-  <time datetime="2008-04-15T20:32:34.000Z" itemprop="datePublished">2008年4月16日</time>
+      <a href="/781.html" class="article-date">
+  <time datetime="2008-08-29T04:24:31.000Z" itemprop="datePublished">2008年8月29日</time>
 </a>
       
   <div class="article-category">
@@ -282,28 +201,24 @@
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p>以前都是自己写东西, 没有注意到团队上的问题, 上班之后发现团队合作和工具的使用是很重要的.</p>
-<p>硬件不说, 公司没有很大财力, 我觉得比较理想的是一个人有两台以上的办公电脑, 那样工作效率会比较高, 现在一台电脑用起来很吃力, 特别是最近的项目都用windows 2007 的onenote来写开发文档, 不能跑到linux下写代码了.</p>
-<p>版本控制公司用的是svn, 版本控制, 好处不多说, 用起来的确很方便, 只是配的时候不太方便, 现在用的服务器是我配的, 当时配了svn+apache, 还配了trac(一款python的项目管理系统, 可以在web下查看svn记录, 还有bug跟踪等等功能), 但是很少用.</p>
-<p>写开发文档目前在用office 2007 的onenote, 这个东西很不错, 可以多人同时修改同一个文档, 而且功能也很强大, 以后准备架设一个office的服务器, 因为onenote使用时必须有一台电脑开共享, 不是很方便.</p>
-<p>开发工具大家都用ZDE, 后来有用ZDE for Eclipse的, 功能的确很强大, 还架设了Zend Server, 用来调试php, 功能非常棒, 只是我不喜欢IDE, 所以一直在用EditPlus, 不过用EditPlus的确是有好处的, 因为用ZDE的人普遍反映会记不住很多东西, 因为ZDE太强大了,同事特别推荐我用Emeditor,也很不错, 感觉比EditPlus更强大, 更通用, 只是两款软件都有通病,就是都是收费软件, 其实ZDE也是.</p>
-<p>服务器用的是CentOS, 因为不会有版权问题, 公司的打卡系统是自己开发的, 用起来不是很舒服.</p>
-<p>我和同事之间经常用用VNC, 就是远程桌面, 这样就免得来回跑了, 公司内部聊天室用IPMSG的, 很小很强大, 开源免费.</p>
-<p>同事设计数据库和程序结构的时候用 Enterprice Architect, 这个东西我不太用, 只是用来看别人的设计, 不过这个东西功能还是很好的, 结构关系一目了然, 设计完毕可以直接生成程序代码和sql.</p>
-<p>我的电脑上装的东西比较少, 开发环境是Xampp, 以前是AMPXE, 但是后来感觉的确太精简了…</p>
-<p>因为经常要测试网页兼容性, 所以IE, Firefox2, Firefox3, Opera都有装, 我应该算装的比较少的, 以前比较喜欢Opera, 因为opera有同步收藏夹功能, 不过后来又回到firefox下了, 现在firefox3出道beta5了, 的确很不错.</p>
-<p>ftp软件装了filezilla,  , 管理服务器用的是putty, 还装了pidgin,这个很方便, 开机自启动, QQ,MSN,G-Talk全都齐全了, QQ音乐, 基本上这是工作时候唯一的娱乐,只要一开机, 音乐一定会响起.</p>
-<p>桌面是google日历, 平时把计划都写在上面,还有个鱼鱼桌面秀的天气预报放在桌面上.</p>
-<p>还有就是我从来不装杀毒软件, 后来装了个安全卫士360, 感觉还不错, 防火墙也够用, 可以做一些清理和防护, 还有简单的杀毒. 前一阵子和磁碟机干上了, 又装了一个usb Cleaner的usb监控.</p>
-<p>就写这些, 想起其他的再补上.</p>
+        <p>昨天看<a href="http://www.mifengtd.cn/">褪墨</a>的一篇文章, 里面有这么一个章节,看过之后很有感触.</p>
+<blockquote>
+<p><strong>工作不是生活的全部</strong></p>
+<p>你是不是经常在晚上和周末加班？如果你花费所有的时间在工作上，那你用什么时间去消费你赚的钱呢？不要因为放下手边额外的工作而有罪恶感，休闲时间和工作时间同等重要。从工作中得到满足感的确是令人高兴的事情，但是我们只是埋头工作的话，我们的生活会失去应有的平衡。</p>
+</blockquote>
+<p>这说的的确很有道理, 有时候觉得每天的生活就是在工作, 特别是毕业之后, 学习的机会更少了. 我经常和朋友抱怨工作这样那样的不顺利, 这样那样的辛苦, 但后来才发现原来根本不用这样, 工作只是一种赚钱的手段而已.</p>
+<p>对我来说, 工作只能让我有东西吃, 有衣服穿, 有地方住, 除了学习之外工作只是为了赚钱, 再抽象一点说就是在用痛苦交换幸福.</p>
+<p>我想工作可能不能帮助任何人实现他们的梦想, 除非他们的梦想是给别人打工然后回家养活老婆孩子, 工作也不可能代替任何人的生活, 家庭, 感情, 梦想, 这些东西工作永远都不可能替代, 工作只是多数人在为少数人的生活, 家庭和梦想在努力而已.</p>
+<p><a href="/wp-content/uploads/2008/08/calendar.gif"><img loading="lazy" src="/wp-content/uploads/2008/08/calendar-155x300.gif" title="calendar"></a></p>
+<p>昨天用Open Office做了这样一个表格, 然后恍然大悟, 工作之外, 做回我自己, 梦想就在眼前.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/724.html" data-id="cmxeylw9900b140v95q679s5t" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/781.html" data-id="cmxeylw9b00bj40v9gbvgft9k" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/724.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/781.html#comments" class="article-comment-link">评论</a>
       
       
     </footer>
@@ -313,7 +228,7 @@
 
 
   
-    <article id="post-723" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-771" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -322,15 +237,15 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/723.html">debian下编译pidgin2.4.0</a>
+      <a class="article-title" href="/771.html">Ext学习笔记(1</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/723.html" class="article-date">
-  <time datetime="2008-04-14T18:52:56.000Z" itemprop="datePublished">2008年4月15日</time>
+      <a href="/771.html" class="article-date">
+  <time datetime="2008-08-07T08:13:41.000Z" itemprop="datePublished">2008年8月7日</time>
 </a>
       
   <div class="article-category">
@@ -340,55 +255,41 @@
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p><span id="noticeDiv" class="app docEditedBy" style="padding-bottom: 2px">edited on March 7, 2008 3:50 PM, 这篇文章是在服务器down掉的日子里写在google doc里的.</span></p>
-<p>终于在debian下成功编译了pidgin2.4.0，简单记录一下.</p>
-<p>多数情况下编译不成功或者不能编译都是因为缺少库文件, 下面是编译pidgin2.4.0用到的库,我的debian版本是4.*</p>
-<ul>
-<li><p>gcc</p>
-</li>
-<li><p>autoconf</p>
-</li>
-<li><p>gdb</p>
-</li>
-<li><p>automake1.9</p>
-</li>
-<li><p>libgtk2.0-dev</p>
-</li>
-<li><p>libxml2-dev</p>
-</li>
-<li><p>gettext</p>
-</li>
-<li><p>libnss3-dev</p>
-</li>
-<li><p>libnspr4-dev</p>
-</li>
-<li><p>build-essential</p>
-</li>
-<li><p>libxml-parser-perl</p>
-</li>
-<li><p>libglib2.0-dev</p>
-</li>
-<li><p>libglib2.0-dev</p>
-</li>
-<li><p>libgstreamer0.10-dev</p>
-</li>
-<li><p>libnss-dev(用来解决msn的ssl支持问题)</p>
-</li>
-</ul>
-<p>然后<br><code>./configure   make make install</code></p>
-<p>后记: 刚刚用linux的时候在网上找编译相关的教程, 一个网友说解决编译失败最简单的方法是把光盘中全部的库都装上… 不过由于我比较懒, 并没有那么长时间来试.</p>
+        <p>昨天用了一下午学习Ext, 搞了一下午最后连个表格都没搞出来, 今天继续, 顺便记录一下.</p>
+<p>中文在线手册 <a href="http://www.ajaxjs.com/docs/">http://www.ajaxjs.com/docs/</a></p>
+<p><span style="color: #ff0000;">这里请大家注意一下， 看手册一定要看源码包里的那个docs目录里的， Ext手册版本差异很大， 不一定最新的就一定适用。</span></p>
+<p>使用Ext之前需要加载Ext库, 昨天直接加载核心, 竟然不好用, 最后看例子里面是加载了两个文件, 原因还没搞清楚, 但先记下来.</p>
+<p>&lt;script type&#x3D;”text&#x2F;javascript” src&#x3D;”..&#x2F;ext-2.2&#x2F;adapter&#x2F;ext&#x2F;ext-base.js”&gt;&lt;&#x2F;script&gt;<br>&lt;script type&#x3D;”text&#x2F;javascript” src&#x3D;”..&#x2F;ext-2.2&#x2F;ext-all.js”&gt;&lt;&#x2F;script&gt;</p>
+<p>最基础的</p>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Ext.onReady(fn)<span class="comment">;</span></span><br></pre></td></tr></table></figure>
+
+<p>这个和Jquery的$(fn)是一样的, 就是页面加载完毕执行fn</p>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Ext.<span class="built_in">get</span>(<span class="string">&#x27;idName&#x27;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>这个就是Jquery中的$(‘#idName’), 返回一个Ext的Element对象.</p>
+<p>Element.dom是该对象的DOM节点, 其他内容看手册里的Element部分</p>
+<figure class="highlight ada"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Ext.<span class="keyword">select</span>(<span class="string">&#x27;p&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>这个类似Jquery中的$(‘p’), 但是Ext中没有each, Ext.select(‘p’).methodName()直接就作用在全部对象上.</p>
+<p>事件绑定</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Element</span>.<span class="keyword">on</span>(<span class="string">&#x27;click&#x27;</span>, fn);</span><br></pre></td></tr></table></figure>
+
+<p>获得事件句柄</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">clicked = <span class="keyword">function</span>(e)&#123;</span><br><span class="line">  Ext.get(e.target).highlight();//e.target为触发该事件的对象<span class="built_in">id</span>, highlight是高亮闪烁</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">Ext.<span class="keyword">select</span>(<span class="string">&#x27;p&#x27;</span>).on(<span class="string">&#x27;click&#x27;</span>,clicked);</span><br></pre></td></tr></table></figure>
+
+<p>消息框<br>Ext.MessageBox为Ext的消息对象.</p>
+<p>Ajax<br>ajax部分和Jquery非常相像了</p>
+<figure class="highlight pgsql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Ext.<span class="keyword">get</span>(<span class="string">&#x27;msg&#x27;</span>).<span class="keyword">load</span>(&#123;</span><br><span class="line">url: <span class="string">&#x27;http://test/ext/data.php&#x27;</span>,</span><br><span class="line">params: <span class="string">&#x27;name=1&#x27;</span>,</span><br><span class="line"><span class="type">text</span>: <span class="string">&#x27;Updating...&#x27;</span></span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/723.html" data-id="cmxeylw9900ay40v95ulxgtmx" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/771.html" data-id="cmxeylw9a00bg40v9f4b3dd35" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/723.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/771.html#comments" class="article-comment-link">评论</a>
       
       
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" rel="tag">环境配置</a></li></ul>
-
     </footer>
   
   </div>
@@ -396,7 +297,7 @@
 
 
   
-    <article id="post-711" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-747" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -405,15 +306,77 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/711.html">关于错误消息的跳转</a>
+      <a class="article-title" href="/747.html">长城在哪里?</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/711.html" class="article-date">
-  <time datetime="2008-03-31T23:43:59.000Z" itemprop="datePublished">2008年4月1日</time>
+      <a href="/747.html" class="article-date">
+  <time datetime="2008-05-12T05:47:00.000Z" itemprop="datePublished">2008年5月12日</time>
+</a>
+      
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
+  </div>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>刚刚在玩Google Earth, 在美国逛了一大圈之后又在国内逛, 逛到北京就想起来看看长城什么样子, 从小到大, 我都没出过吉林省. 在北京附近找了好一阵子, 大概20分钟, 才差不多确定长城的位置. 但基本上什么也看不到, 我一直对在太空能看到长城的说法深信不疑, 没想到, 放到最大都看不到.</p>
+<p><a href="/wp-content/uploads/2008/05/greatwall.jpg"><img loading="lazy" src="/wp-content/uploads/2008/05/greatwall-300x226.jpg" alt="where is the great wall" title="greatwall"></a></p>
+<p>谁在上面这个图上看到长城了记得告诉我.</p>
+<p>像我这样的好孩子在小的时候就听老师讲在太空能看见的唯一建筑就是长城, 而且不只是老师讲, 教科书上也是这么说的, 真太失望了. 只有google一下, 发现原来这个问题在几年前引发过大规模的讨论.</p>
+<blockquote>
+<p>曾在太空站工作的宇航员威廉·博格在１９９１年出版的《在太空中如何盥洗》一书中说，在那样的高度上已无法用肉眼看到长城，而需要用望远镜才能看到。</p>
+<p>２０００年凤凰卫视曾采访第一批登上月球的宇航员之一奥尔德林。他说，在月球上是看不到万里长城的，长城是狭窄而不规则的，在轨道上，很难看到不规则的事物。</p>
+<p>２０００年５月４日，首位太空游客蒂托在接受记者采访时也说，我从中国上空飞过时看到了中国的河流和山脉，但<span style="color: #ff0000;">没有看到中国的长城</span>。</p>
+<p>２００３年１０月中国首位宇航员杨利伟返回地球后表示：“看到地球景色非常美丽，但我<span style="color: #ff0000;">没有看到我们的长城</span>。”</p>
+<p>２００４年年初，全国政协委员王翔在政协会议上的提案要求有关部门尽快纠正小学语文课本第七册课文《长城砖》中有关宇航员肉眼能看到长城的错误，教育部对此公开答复表示纠错工作正在进行。</p>
+<p>美国宇航员尤金·塞尔南２００４年２月访问新加坡时表示，“在高度为１６０－３２０公里的地球轨道上，中国的长城的确可以用肉眼看到”。国际空间站远征七队的科学官埃德·刘也赞同他的观点。</p>
+<p>２００４年５月１１日欧洲空间局网站首页以“从太空看中国长城”为题，发布了一张“普罗巴”卫星３月２５日过境时获取的高分辨率卫星图像，文字说明指出，该图右上方一条蜿蜒曲折的细线条是延伸７２４０公里的长城。该公告还认为，如果天气、光照等条件适合，宇航员可以用肉眼看到长城。</p>
+<p>公告刊出仅一天后，美国宇航局网站转发了这条信息和图像。两家国际公认的空间科技权威机构发布的信息立刻引起广泛关注，类似“从太空看到长城并非神话”的报道出现于内地多家媒体，还有文章“叫停”政协委员建议小学语文课本应纠错的提案。</p>
+<p>与此同时，质疑和否定的意见也纷纷见诸报端和网站。复旦大学和美国加州大学的学者首先提出不可能是长城，根据立体效应和翻转１８０度看，图像很明显是一条汇聚水流的山沟。</p>
+<p>２００４年５月１９日欧空局发布纠错公告，承认此前公布的图像发生解释错误，把一条注入密云水库的河流误判为长城，至于那条被判为运河的影像是否有错和宇航员能否看到长城等问题则未提及。</p>
+<p>２００４年５月２７日，北京市测绘设计研究院的科技人员用航片、１：１万地形图与欧空局的图像进行叠加分析后提出新的看法，长城、河流之说都不正确，是条山间公路。</p>
+</blockquote>
+<p>真TMD的郁闷被这个谎言忽悠了十几年, 而且深信不疑, 现在这年头, 媒体不可信, 书籍也不可信, 连小学教材都不可信, Ch<em>ne</em>e 的教育真TMD….. 幸好我学习不太好, 要么现在肯定成白痴了.</p>
+
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.foolbird.net/747.html" data-id="cmxeylw9b00bp40v9927b799i" class="article-share-link">分享</a>
+      
+        <a href="https://blog.foolbird.net/747.html#comments" class="article-comment-link">评论</a>
+      
+      
+    </footer>
+  
+  </div>
+</article>
+
+
+  
+    <article id="post-744" class="article article-type-post" itemscope itemprop="blogPost">
+
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/744.html">面向对象的访问控制</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      <a href="/744.html" class="article-date">
+  <time datetime="2008-05-05T02:15:35.000Z" itemprop="datePublished">2008年5月5日</time>
 </a>
       
   <div class="article-category">
@@ -423,27 +386,24 @@
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p>下午在做项目的后期测试, 发现错误消息那里会出现一些问题.</p>
-<p>为了能保存用户出错之前输入的数据,错误页使用了javascrtp中的history.go(-1)返回出错的页面. 但今天发现在ie下返回页面显示页面已过期,火狐3.0下要求重新发送请求.</p>
-<p>在网上找了一下,用</p>
-<figure class="highlight isbl"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">session_cache_limiter</span>(<span class="string">&#x27;private&#x27;</span>);</span></span><br></pre></td></tr></table></figure>
-<p>可以解决, 但是究竟为什么还没有看明白, 这个函数没有中文版的讲解.</p>
-<p>大概这么用:</p>
-<figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;nocache&#x27;);  <span class="comment">// 清空表单</span></span><br><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;private&#x27;);   <span class="comment">//不清空表单，只在session生效期间</span></span><br><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;public&#x27;);   <span class="comment">//不清空表单，如同没使用session一般</span></span><br></pre></td></tr></table></figure>
-<p>不过这样做有一点不妥, 就是原页刷新表单也不会被清空, 验证码在ie下会被缓存.</p>
-<p>还有就是错误跳转那里</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript"><span class="variable language_">window</span>.<span class="property">onload</span> = <span class="built_in">setTimeout</span>(<span class="string">&#x27;history.go(-1)&#x27;</span>,<span class="number">3000</span>);</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>这样写ie下会有一个错误, 没深究, 因为opera不支持onload方法,所以一般用下面这样.</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">jumpto = <span class="keyword">function</span>(<span class="params"></span>)&#123;<span class="built_in">setTimeout</span>(<span class="string">&#x27;history.go(-1)&#x27;</span>,<span class="number">3000</span>);&#125;;</span></span><br><span class="line"><span class="language-javascript"><span class="variable language_">window</span>.<span class="property">onload</span> = jumpto;</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>还好没有什么错误, 只是不标准而已.</p>
+        <p>这两天有在看php5的面向对象的一些教程, 因为php4用的比较多,所以对面向对象这个概念并不是很熟悉.</p>
+<p>这里只是简单记录一下关于public, private和protected.</p>
+<p>public(公共的)应该比较容易理解, 完全公开, 任何地方都可以访问, 包括该类内部, 外部, 子类等等.</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">a</span></span>&#123;</span><br><span class="line">	<span class="keyword">public</span> <span class="variable">$a</span>;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="variable language_">$this</span>-&gt;a = <span class="string">&quot;1&quot;</span>;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">b</span> <span class="keyword">extends</span> <span class="title">a</span></span>&#123;</span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test2</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$a</span> = <span class="keyword">new</span> a;</span><br><span class="line"><span class="variable">$a</span>-&gt;<span class="title function_ invoke__">test</span>();</span><br><span class="line"><span class="comment">// 这里说明public属性对象内部可访问, 而该语句没报错是</span></span><br><span class="line"><span class="comment">// 因为test方法也可以访问, 说明方法默认为public</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$a</span>-&gt;a; <span class="comment">// 这里说明public属性外部也可以访问</span></span><br><span class="line"><span class="variable">$b</span> = <span class="keyword">new</span> b;</span><br><span class="line"><span class="variable">$b</span>-&gt;<span class="title function_ invoke__">test2</span>(); <span class="comment">// 这里说明public属性在子类中可以访问</span></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$b</span>-&gt;a;  <span class="comment">// 这里说明public属性在子类外部也可以访问</span></span><br></pre></td></tr></table></figure>
+
+<p>private(私有的)可以理解为只有对象的内部可以访问, 但是其中有可比较难理解的概念, 就是继承来的public方法可以访问到父类的private方法和属性, 而且实际上private属性和方法在技术上是无法被覆写的, 这个我目前还没有研究太透彻.</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">c</span></span>&#123;</span><br><span class="line">	<span class="keyword">private</span> <span class="variable">$a</span>;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="variable language_">$this</span>-&gt;a = <span class="string">&quot;2&quot;</span>;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">d</span> <span class="keyword">extends</span> <span class="title">c</span></span>&#123;</span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test2</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">e</span> <span class="keyword">extends</span> <span class="title">c</span></span>&#123;</span><br><span class="line">	<span class="keyword">private</span> <span class="variable">$a</span>=<span class="string">&quot;3&quot;</span>;</span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test2</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$c</span> = <span class="keyword">new</span> c;</span><br><span class="line"><span class="variable">$c</span>-&gt;<span class="title function_ invoke__">test</span>();<span class="comment">// 这里说明private属性对象内部可访问</span></span><br><span class="line"><span class="comment">// echo $c-&gt;a; // 这里会报错说明private属性外部不可以访问</span></span><br><span class="line"><span class="variable">$d</span> = <span class="keyword">new</span> d;</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&#x27;[&#x27;</span>;</span><br><span class="line"><span class="variable">$d</span>-&gt;<span class="title function_ invoke__">test</span>(); <span class="comment">// 这里输出2,说明在test()中可以访问到class c 的$a</span></span><br><span class="line"><span class="keyword">echo</span> <span class="string">&#x27;]&#x27;</span>;</span><br><span class="line"><span class="variable">$d</span>-&gt;<span class="title function_ invoke__">test2</span>(); <span class="comment">// 这里没有产生输出说明private属性在子类中不可见</span></span><br><span class="line"><span class="keyword">echo</span> <span class="variable">$d</span>-&gt;a;  <span class="comment">// 这里也没有产生输出说明private属性在子类外部也是不可见的</span></span><br><span class="line"><span class="variable">$e</span> = <span class="keyword">new</span> e;</span><br><span class="line"><span class="keyword">echo</span> <span class="string">&#x27;&#123;&#x27;</span>;</span><br><span class="line"><span class="variable">$e</span>-&gt;<span class="title function_ invoke__">test</span>();  <span class="comment">// 这里输出2, 说明该方法可见, 但访问的是父类的$a</span></span><br><span class="line"><span class="keyword">echo</span> <span class="string">&#x27;&#125;&#x27;</span>;</span><br><span class="line"><span class="variable">$e</span>-&gt;<span class="title function_ invoke__">test2</span>();</span><br><span class="line"><span class="comment">// 这里输出了3说明$a被覆写了, 但其实在class e中</span></span><br><span class="line"><span class="comment">// 其父类的$a并不可见,所以并不是覆写而是创建</span></span><br></pre></td></tr></table></figure>
+
+<p>protected (受保护的)我个人理解就是在对象和子对象中你想怎么用都可以, 就是不可以在外面用.</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">f</span></span>&#123;</span><br><span class="line">	<span class="keyword">protected</span> <span class="variable">$a</span> = <span class="string">&quot;4&quot;</span>;</span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">g</span> <span class="keyword">extends</span> <span class="title">f</span></span>&#123;</span><br><span class="line">	<span class="function"><span class="keyword">function</span> <span class="title">test2</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">		<span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;a;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$f</span> = <span class="keyword">new</span> f;</span><br><span class="line"><span class="variable">$f</span>-&gt;<span class="title function_ invoke__">test</span>(); <span class="comment">// 这里产生了输出,说明protected属性对象内部可以访问</span></span><br><span class="line"><span class="comment">//echo $f-&gt;a; // 这里报错说明protected属性对象外部不可以访问</span></span><br><span class="line"><span class="variable">$g</span> = <span class="keyword">new</span> g;</span><br><span class="line"><span class="variable">$g</span>-&gt;<span class="title function_ invoke__">test2</span>(); <span class="comment">// 这里输出4,说明protected属性在子类中可以访问</span></span><br><span class="line"><span class="variable">$g</span>-&gt;<span class="title function_ invoke__">test</span>();  <span class="comment">// 这里输出4,说明protected属性在子类中可以访问</span></span><br><span class="line"><span class="comment">// echo $g-&gt;a;  //这里报错,说明protected属性在子类的外部不可访问</span></span><br></pre></td></tr></table></figure>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/711.html" data-id="cmxeylw9900av40v9aqm72zlc" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/744.html" data-id="cmxeylw9a00bd40v9ffem6q99" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/711.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/744.html#comments" class="article-comment-link">评论</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
@@ -455,7 +415,7 @@
 
 
   
-    <article id="post-695" class="article article-type-post" itemscope itemprop="blogPost">
+    <article id="post-738" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
     
@@ -464,15 +424,15 @@
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/695.html">清除了该死的dtajxne.exe!</a>
+      <a class="article-title" href="/738.html">Sablog-X 1.6 =&gt; Wordpress 2.2.3 转换程序 - 080422 测试版</a>
     </h1>
   
 
       </header>
     
     <div class="article-meta">
-      <a href="/695.html" class="article-date">
-  <time datetime="2007-12-21T22:21:24.000Z" itemprop="datePublished">2007年12月22日</time>
+      <a href="/738.html" class="article-date">
+  <time datetime="2008-04-23T22:47:23.000Z" itemprop="datePublished">2008年4月24日</time>
 </a>
       
   <div class="article-category">
@@ -482,30 +442,30 @@
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p>昨天早上在公司的电脑上感觉不太对劲, ie打开个新链接就自动关掉了, 试了好多次都不行, 感觉象是中毒了, 因为我从来不装杀毒软件的, 所以就在公司的服务器上拉过来一个安全卫士, 没想到安全卫士也一打开就关上了, 研究了半天也没研究明白是怎么回事, 后来公司陈哥发现我的电脑中毒了, 一种叫dtajxne.exe的病毒, 一种非常顽强的病毒, 最要命的是没有专杀工具.</p>
-<p>于是我和陈哥开始研究手动杀, 大概半个小时之后被陈哥清除掉了 .</p>
-<p>晚上下班去了网吧,  因为清除病毒的时候发现有autorun.inf, 我怀疑这个东西已经传到我的手机和笔记本里了,  去网吧一看果然有.  回寝室之后发现果然笔记本也中了,今天休息, 抽点时间研究了下.</p>
-<p>dtajxne.exe的症状如下:</p>
-<ul>
-<li>每个分区下都有隐藏文件”xiwiiuy.exe”和”autorun.inf”.</li>
-<li>通过任务管理器查看进程有dtajxne.exe和akpfhtq.exe</li>
-<li>很多程序, 比如杀毒软件和ie的窗口打开会被自动关闭</li>
-<li>使用msconfig命令查看系统启动时发现两项自启动项:”C:\Program Files\Common Files\System\akpfhtq.exe”与”C:\Program Files\Common Files\Microsoft Shared\dtajxne.exe”</li>
-</ul>
-<p>解决方法:</p>
-<p>在msconfig中禁用 dtajxne.exe和akpfhtq.exe无效, 在注册表中删除相关键值也无效, 病毒主程序meex.exe在windows下看不到.</p>
-<p>在网上看了很多帖子都要进入ntfsdos下进行查杀, 但不知道为什么我用光盘进入ntfsdos下还是无法访问ntfs的目录, 所以放弃了这个方法.</p>
-<p>没办法只能尝试用安装盘中的windows xpe, 在xpe下删除了”C:\Program Files\Common Files\System\”和”C:\Program Files\Common Files\Microsoft Shared\”目录中的dtajxne.exe和akpfhtq.exe,在”C:\Program Files\”下删除了meex.exe,然后进入每个分区删除隐藏文件”xiwiiuy.exe”和”autorun.inf”,接下来启动windows xp, 在注册表中搜索dtajxne.exe,akpfhtq.exe和xiwiiuy.exe,将相关键值全部清理掉,最后运行msconfig,禁用”C:\Program Files\Common Files\System\akpfhtq.exe”和”C:\Program Files\Common Files\Microsoft Shared\dtajxne.exe”,退出msconfig重启电脑,病毒清除.</p>
+        <p>这个转换程序终于算是完成了, 不过我只简单测试了一下, 欢迎各位网友进行测试.</p>
+<p>我不建议菜鸟进行这个测试, 因为比较危险, 我当初转了2天, 试了不知道多少次才转过来, 虽然这个是全自动的, 但我也不敢保障, 如果有很需要转换而且觉得不把握的, 可以留言或者发email免费咨询, 如果觉得自己做不了的但很需要转的, 我可以提供收费援助.</p>
+<p><strong><em><span style="color: #ff0000;">注意: 使用前一定要备份! 一定 !!! 否则后果自负 !!!!!</span></em></strong></p>
+<p><strong>__ 使用说明 __</strong><br>准备事项:<br>1)备份要转换的sablog-x数据表及附件<br>2)准备一个本地php+mysql环境, 推荐<a href="http://www.apachefriends.org/zh_cn/xampp.html">xampp
+</a>3)创建程序目录结构如下<br>sa-wp&#x2F;<br>sa-wp&#x2F;sa&#x2F;<br>sa-wp&#x2F;wp&#x2F;<br>4)分别在sa&#x2F;和wp&#x2F;下安装sablog-x 1.6和wordpress 2.2.3, 要转换其他版本的请对比一下版本之间数据库有没有改动, 没有才可以进行转换, 然后再升级wordpress就可以, 如果数据库结构不同, 那不好意思了. 注意sablog-x的表名前缀要和要转换的设置相同,sa和wp的表要放在同一数据库下.<br>5)将备份导入sablog-x, 将附件附件放到sablog-x内<br>6)将转换程序放在sa-wp&#x2F;目录下</p>
+<p>配置参数:<br>修改转换程序的设置,修改如下内容:</p>
+<p>$s[‘hostname’] &#x3D; ‘localhost’;    # 数据库地址<br>$s[‘username’] &#x3D; ‘root’;    # 数据库帐号<br>$s[‘password’] &#x3D; ‘’;        # 数据库密码<br>$s[‘dbname’]   &#x3D; ‘s-w’;        # 数据库名<br>$s[‘sa_pre’]   &#x3D; ‘sablog_’;    # sablog-x表名前缀<br>$s[‘wp_pre’]   &#x3D; ‘wp_’;        # wordpress表名前缀<br>$s[‘sa_dir’]   &#x3D; ‘sa&#x2F;‘;        # sablog-x安装目录<br>$s[‘wp_dir’]   &#x3D; ‘wp&#x2F;‘;        # wordpress安装目录<br>$s[‘wp_url’]   &#x3D; ‘<a href="http://www.foolbird.net/">http://www.foolbird.net/</a>‘;    # 网站访问地址, 注意后面加&#x2F;</p>
+<p>运行转换程序…</p>
+<p>收尾工作:</p>
+<p>1)进入wordpress后台, 或者使用phpmyadmin导出数据表内容<br>2)将空间上的sablog-x彻底删除. 全新安装wordpress 2.2.3, 将wp-content&#x2F;uploads上传到服务器的wp-content下, 然后清空数据库, 导入刚刚导出的数据.</p>
+<p>转换程序:</p>
+<p><a href="/wp-content/uploads/2008/04/sa-wp_080422.7z">sa-wp_080422</a></p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/695.html" data-id="cmxeylw9800ap40v976378x58" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/738.html" data-id="cmxeylw9a00ba40v9bc9de2c9" class="article-share-link">分享</a>
       
-        <a href="https://blog.foolbird.net/695.html#comments" class="article-comment-link">评论</a>
+        <a href="https://blog.foolbird.net/738.html#comments" class="article-comment-link">评论</a>
       
       
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Sablog/" rel="tag">Sablog</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/WordPress/" rel="tag">WordPress</a></li></ul>
+
     </footer>
   
   </div>
@@ -515,7 +475,7 @@
   
   
     <nav id="page-nav">
-      <a class="extend prev" rel="prev" href="/page/19/">&lsaquo; 上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/18/">18</a><a class="page-number" href="/page/19/">19</a><span class="page-number current">20</span><a class="page-number" href="/page/21/">21</a><a class="page-number" href="/page/22/">22</a><span class="space">&hellip;</span><a class="page-number" href="/page/28/">28</a><a class="extend next" rel="next" href="/page/21/">下一页 &rsaquo;</a>
+      <a class="extend prev" rel="prev" href="/page/19/">&lsaquo; 上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/18/">18</a><a class="page-number" href="/page/19/">19</a><span class="page-number current">20</span><a class="page-number" href="/page/21/">21</a><a class="page-number" href="/page/22/">22</a><span class="space">&hellip;</span><a class="page-number" href="/page/29/">29</a><a class="extend next" rel="next" href="/page/21/">下一页 &rsaquo;</a>
     </nav>
   
 
@@ -585,7 +545,7 @@
         
           <li class="category-list-item">
             <a class="category-list-link" href="/categories/%E6%97%85%E8%A1%8C/">旅行</a>
-            <span class="category-list-count">30</span>
+            <span class="category-list-count">36</span>
           </li>
         
           <li class="category-list-item">
@@ -607,7 +567,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">内容归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
     </div>
   </div>
 
