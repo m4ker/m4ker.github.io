@@ -98,7 +98,10 @@
 
       if (alt) $(this).after('<span class="caption">' + alt + '</span>');
 
-      $(this).wrap('<a href="' + this.src + '" title="' + alt + '" class="fancybox"></a>');
+      // 老文章插图常直接引用缩略图；data-full 由 themes/blues/scripts/wpfull.js
+      // 在生成阶段补上（原图存在才加），弹层用它，页面内联仍显示小图。
+      var href = this.getAttribute('data-full') || this.src;
+      $(this).wrap('<a href="' + href + '" title="' + alt + '" class="fancybox"></a>');
     });
 
     $(this).find('.fancybox').each(function(){
