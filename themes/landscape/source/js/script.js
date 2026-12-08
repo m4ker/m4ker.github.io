@@ -89,7 +89,10 @@
   // Caption
   $('.article-entry').each(function(i){
     $(this).find('img').each(function(){
-      //if ($(this).parent().hasClass('fancybox')) return;
+      // Skip images the theme already wrapped (wp-gallery thumbnails): wrapping
+      // them again nests an <a href="…-150x150.jpg"> inside the real link, and
+      // fancybox then treats every thumbnail as its own gallery item.
+      if ($(this).parent().hasClass('fancybox')) return;
 
       var alt = this.alt;
 
