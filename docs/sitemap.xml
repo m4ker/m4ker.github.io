@@ -200,7 +200,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/5023.html</loc>
+    <loc>https://blog.foolbird.net/5025.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -209,7 +209,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/5025.html</loc>
+    <loc>https://blog.foolbird.net/5023.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -245,7 +245,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1499.html</loc>
+    <loc>https://blog.foolbird.net/1657.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -254,7 +254,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1657.html</loc>
+    <loc>https://blog.foolbird.net/1499.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -389,15 +389,6 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/5015.html</loc>
-    
-    <lastmod>2026-12-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.foolbird.net/5016.html</loc>
     
     <lastmod>2026-12-07</lastmod>
@@ -407,7 +398,25 @@
   </url>
   
   <url>
+    <loc>https://blog.foolbird.net/5015.html</loc>
+    
+    <lastmod>2026-12-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.foolbird.net/5017.html</loc>
+    
+    <lastmod>2026-12-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.foolbird.net/5004.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -426,15 +435,6 @@
   
   <url>
     <loc>https://blog.foolbird.net/5003.html</loc>
-    
-    <lastmod>2026-12-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.foolbird.net/5004.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -578,7 +578,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2997.html</loc>
+    <loc>https://blog.foolbird.net/3162.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -587,7 +587,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/3162.html</loc>
+    <loc>https://blog.foolbird.net/2997.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -605,7 +605,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2807.html</loc>
+    <loc>https://blog.foolbird.net/2741.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -623,7 +623,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2741.html</loc>
+    <loc>https://blog.foolbird.net/2807.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -704,7 +704,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1977.html</loc>
+    <loc>https://blog.foolbird.net/2029.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -713,7 +713,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2029.html</loc>
+    <loc>https://blog.foolbird.net/1977.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -731,7 +731,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2034.html</loc>
+    <loc>https://blog.foolbird.net/2032.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -740,7 +740,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/2032.html</loc>
+    <loc>https://blog.foolbird.net/2034.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -758,15 +758,6 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1973.html</loc>
-    
-    <lastmod>2026-12-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.foolbird.net/1975.html</loc>
     
     <lastmod>2026-12-07</lastmod>
@@ -776,7 +767,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1844.html</loc>
+    <loc>https://blog.foolbird.net/1973.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -794,15 +785,6 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1867.html</loc>
-    
-    <lastmod>2026-12-07</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blog.foolbird.net/1928.html</loc>
     
     <lastmod>2026-12-07</lastmod>
@@ -812,7 +794,25 @@
   </url>
   
   <url>
+    <loc>https://blog.foolbird.net/1844.html</loc>
+    
+    <lastmod>2026-12-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.foolbird.net/1958.html</loc>
+    
+    <lastmod>2026-12-07</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.foolbird.net/1867.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -839,7 +839,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1713.html</loc>
+    <loc>https://blog.foolbird.net/1517.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -857,7 +857,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1517.html</loc>
+    <loc>https://blog.foolbird.net/1713.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -866,7 +866,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1446.html</loc>
+    <loc>https://blog.foolbird.net/1481.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -884,7 +884,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/1481.html</loc>
+    <loc>https://blog.foolbird.net/1446.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -920,7 +920,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/771.html</loc>
+    <loc>https://blog.foolbird.net/747.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -938,7 +938,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/786.html</loc>
+    <loc>https://blog.foolbird.net/771.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -947,7 +947,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/747.html</loc>
+    <loc>https://blog.foolbird.net/786.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -965,7 +965,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/724.html</loc>
+    <loc>https://blog.foolbird.net/725.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -974,7 +974,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/725.html</loc>
+    <loc>https://blog.foolbird.net/724.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1046,7 +1046,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/513.html</loc>
+    <loc>https://blog.foolbird.net/691.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1055,7 +1055,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/691.html</loc>
+    <loc>https://blog.foolbird.net/513.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1082,7 +1082,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/510.html</loc>
+    <loc>https://blog.foolbird.net/511.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1091,7 +1091,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/511.html</loc>
+    <loc>https://blog.foolbird.net/510.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1109,7 +1109,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/415.html</loc>
+    <loc>https://blog.foolbird.net/426.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1127,7 +1127,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/426.html</loc>
+    <loc>https://blog.foolbird.net/415.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1145,7 +1145,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/394.html</loc>
+    <loc>https://blog.foolbird.net/393.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1154,7 +1154,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/393.html</loc>
+    <loc>https://blog.foolbird.net/394.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1172,7 +1172,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/339.html</loc>
+    <loc>https://blog.foolbird.net/359.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1181,7 +1181,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/359.html</loc>
+    <loc>https://blog.foolbird.net/339.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1199,7 +1199,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/375.html</loc>
+    <loc>https://blog.foolbird.net/377.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1208,7 +1208,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/377.html</loc>
+    <loc>https://blog.foolbird.net/375.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1226,7 +1226,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/298.html</loc>
+    <loc>https://blog.foolbird.net/299.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1235,7 +1235,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/299.html</loc>
+    <loc>https://blog.foolbird.net/298.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1253,7 +1253,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/292.html</loc>
+    <loc>https://blog.foolbird.net/293.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1271,7 +1271,7 @@
   </url>
   
   <url>
-    <loc>https://blog.foolbird.net/293.html</loc>
+    <loc>https://blog.foolbird.net/292.html</loc>
     
     <lastmod>2026-12-07</lastmod>
     
@@ -1472,6 +1472,13 @@
 
   
   <url>
+    <loc>https://blog.foolbird.net/categories/%E6%95%85%E4%BA%8B/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.foolbird.net/categories/%E6%97%85%E8%A1%8C/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1480,13 +1487,6 @@
   
   <url>
     <loc>https://blog.foolbird.net/categories/%E6%8A%80%E6%9C%AF/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blog.foolbird.net/categories/%E6%95%85%E4%BA%8B/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

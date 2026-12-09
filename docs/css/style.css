@@ -697,11 +697,9 @@ a.article-title:hover {
   color: #8a919d;
   display: block;
   font-size: 0.9em;
+  line-height: 1.6;
   margin-top: 0.5em;
-  position: relative;
   text-align: center;
-  height: 20px;
-  overflow: hidden;
 }
 .article-entry .video-container {
   position: relative;
@@ -1153,7 +1151,7 @@ a.article-title:hover {
   }
 }
 #comments {
-  margin-top: 32px;
+  margin: 32px 0;
 }
 .waline-box {
   padding: 32px 40px 24px;
@@ -1180,7 +1178,7 @@ a.article-title:hover {
   color: #999;
 }
 #comments {
-  margin: 40px 0 0;
+  margin: 32px 0;
 }
 #comments a {
   color: #2f54eb;
