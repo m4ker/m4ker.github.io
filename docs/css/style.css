@@ -370,6 +370,19 @@ body {
   line-height: 13px;
   letter-spacing: 1px;
 }
+.subtitle-credit {
+  font-size: 0.85em;
+  line-height: inherit;
+  letter-spacing: 0;
+  opacity: 0.62;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+@media screen and (max-width: 479px) {
+  .subtitle-credit {
+    display: none;
+  }
+}
 body.scrolled #subtitle-wrap {
   margin-top: 0;
 }

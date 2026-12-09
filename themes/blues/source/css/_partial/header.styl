@@ -60,6 +60,17 @@ $logo-text
   line-height: subtitle-size
   letter-spacing: 1px
 
+/* 副标题出处署名：em 字号跟随 #subtitle 归零（scrolled 态一起消失） */
+.subtitle-credit
+  font-size: 0.85em
+  line-height: inherit
+  letter-spacing: 0
+  opacity: 0.62
+  margin-left: 4px
+  white-space: nowrap
+  @media mq-mobile
+    display: none
+
 /* 副标题双向立即（无过渡）：滚动即刻消失，回顶即刻出现 */
 body.scrolled
   #subtitle-wrap

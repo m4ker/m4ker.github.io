@@ -199,6 +199,25 @@
   stretchSidebar();
   $(window).on('resize', stretchSidebar);
 
+  // Rotating subtitle — pool lives in site config (_config.yml: subtitle_pool),
+  // emitted by header.ejs as a JSON script tag; re-picked on every page load.
+  // Each item: {line, song, writer} — song credit rendered inline, smaller.
+  var $sub = $('#subtitle');
+  if ($sub.length){
+    var SUBTITLES = [];
+    try { SUBTITLES = JSON.parse($('#subtitle-pool').text()); } catch (e) {}
+    if (Array.isArray(SUBTITLES) && SUBTITLES.length){
+      var item = SUBTITLES[Math.floor(Math.random() * SUBTITLES.length)];
+      $sub.text(item.line || '');
+      if (item.song || item.credit){
+        var credit = item.credit || ('——《' + item.song + '》' + (item.writer ? ' ' + item.writer + ' 词' : ''));
+        var $cr = $('<span class="subtitle-credit"></span>');
+        $cr.text(credit);
+        $sub.append($cr);
+      }
+    }
+  }
+
   // Subtitle fade-out on scroll (back in when near top); toggles body.scrolled
   var $win = $(window), $body = $('body'), scrolled = false;
   function onScroll(){

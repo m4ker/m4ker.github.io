@@ -4,10 +4,11 @@
       <h1 id="logo-wrap">
         <a href="<%- url_for() %>" id="logo"><%= config.title %></a>
       </h1>
-      <% if (config.subtitle){ %>
-        <h2 id="subtitle-wrap">
-          <a href="<%- url_for() %>" id="subtitle"><%=config.subtitle %></a>
-        </h2>
+      <h2 id="subtitle-wrap" data-nosnippet>
+        <a href="<%- url_for() %>" id="subtitle">&nbsp;</a>
+      </h2>
+      <% if (config.subtitle_pool && config.subtitle_pool.length){ %>
+      <script id="subtitle-pool" type="application/json"><%- JSON.stringify(config.subtitle_pool) %></script>
       <% } %>
     </div>
     <div id="header-inner" class="inner">

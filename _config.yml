@@ -4,9 +4,29 @@
 
 # Site
 title: "Maker's Blog" 
-#subtitle: "用多一点点的辛苦, 去交换多一点点的幸福."
 #2016-12-31 更换了subtitle
-subtitle: "我相信，太阳底下有很多值得去的地方，最近的就在我们心中。"
+#副标题随机池：经 header.ejs 以 JSON 输出、script.js 渲染，不构成页面正文
+subtitle_pool:
+  - line: "我相信，太阳底下有很多值得去的地方，最近的就在我们心中。"
+    song: "太阳底下"
+    writer: "廖莹如"
+  - line: "想要走遍世界每个角落。"
+    song: "Let's Vino"
+    writer: "萧贺硕/徐光义"
+  - line: "我们用多一点点的辛苦，来交换多一点点的幸福。"
+    song: "爱情证书"
+    writer: "徐世珍"
+  - line: "我想真爱应该不会太难，否则世界就不会有圆满。"
+    song: "第六感"
+    writer: "小寒"
+  - line: "下起雨也要勇敢前进。"
+    song: "天黑黑"
+    writer: "廖莹如"
+  - line: "千万记得，天涯有人在等你。"
+    song: "尚好的青春"
+    writer: "潘协庆"
+  - line: "正如杰西·利弗莫尔说过的：‘赚大钱的诀窍不在于买进卖出……而在于等待。’"
+    credit: "——《穷查理宝典》 查理·芒格"
 description: 王默的个人博客：技术、裁员维权（2N）、投资与生活记录。
 author: 王默
 language: zh-CN
