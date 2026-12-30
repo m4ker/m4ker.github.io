@@ -175,6 +175,64 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-738" class="article article-type-post" itemscope itemprop="blogPost">
+
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/738.html">Sablog-X 1.6 =&gt; Wordpress 2.2.3 转换程序 - 080422 测试版</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      <a href="/738.html" class="article-date">
+  <time datetime="2008-04-23T22:47:23.000Z" itemprop="datePublished">2008年4月24日</time>
+</a>
+      
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+  </div>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>这个转换程序终于算是完成了, 不过我只简单测试了一下, 欢迎各位网友进行测试.</p>
+<p>我不建议菜鸟进行这个测试, 因为比较危险, 我当初转了2天, 试了不知道多少次才转过来, 虽然这个是全自动的, 但我也不敢保障, 如果有很需要转换而且觉得不把握的, 可以留言或者发email免费咨询, 如果觉得自己做不了的但很需要转的, 我可以提供收费援助.</p>
+<p><strong><em><span style="color: #ff0000;">注意: 使用前一定要备份! 一定 !!! 否则后果自负 !!!!!</span></em></strong></p>
+<p><strong>__ 使用说明 __</strong><br>准备事项:<br>1)备份要转换的sablog-x数据表及附件<br>2)准备一个本地php+mysql环境, 推荐<a href="http://www.apachefriends.org/zh_cn/xampp.html">xampp
+</a>3)创建程序目录结构如下<br>sa-wp&#x2F;<br>sa-wp&#x2F;sa&#x2F;<br>sa-wp&#x2F;wp&#x2F;<br>4)分别在sa&#x2F;和wp&#x2F;下安装sablog-x 1.6和wordpress 2.2.3, 要转换其他版本的请对比一下版本之间数据库有没有改动, 没有才可以进行转换, 然后再升级wordpress就可以, 如果数据库结构不同, 那不好意思了. 注意sablog-x的表名前缀要和要转换的设置相同,sa和wp的表要放在同一数据库下.<br>5)将备份导入sablog-x, 将附件附件放到sablog-x内<br>6)将转换程序放在sa-wp&#x2F;目录下</p>
+<p>配置参数:<br>修改转换程序的设置,修改如下内容:</p>
+<p>$s[‘hostname’] &#x3D; ‘localhost’;    # 数据库地址<br>$s[‘username’] &#x3D; ‘root’;    # 数据库帐号<br>$s[‘password’] &#x3D; ‘’;        # 数据库密码<br>$s[‘dbname’]   &#x3D; ‘s-w’;        # 数据库名<br>$s[‘sa_pre’]   &#x3D; ‘sablog_’;    # sablog-x表名前缀<br>$s[‘wp_pre’]   &#x3D; ‘wp_’;        # wordpress表名前缀<br>$s[‘sa_dir’]   &#x3D; ‘sa&#x2F;‘;        # sablog-x安装目录<br>$s[‘wp_dir’]   &#x3D; ‘wp&#x2F;‘;        # wordpress安装目录<br>$s[‘wp_url’]   &#x3D; ‘<a href="http://www.foolbird.net/">http://www.foolbird.net/</a>‘;    # 网站访问地址, 注意后面加&#x2F;</p>
+<p>运行转换程序…</p>
+<p>收尾工作:</p>
+<p>1)进入wordpress后台, 或者使用phpmyadmin导出数据表内容<br>2)将空间上的sablog-x彻底删除. 全新安装wordpress 2.2.3, 将wp-content&#x2F;uploads上传到服务器的wp-content下, 然后清空数据库, 导入刚刚导出的数据.</p>
+<p>转换程序:</p>
+<p><a href="/wp-content/uploads/2008/04/sa-wp_080422.7z">sa-wp_080422</a></p>
+
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.foolbird.net/738.html" data-id="cmya43ic600brekv9go77hyq6" class="article-share-link">分享</a>
+      
+        <a href="https://blog.foolbird.net/738.html#comments" class="article-comment-link">评论</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Sablog/" rel="tag">Sablog</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/WordPress/" rel="tag">WordPress</a></li></ul>
+
+    </footer>
+  
+  </div>
+</article>
+
+
+  
     <article id="post-736" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
@@ -216,7 +274,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/736.html" data-id="cmxg0a4l800bszkv960cuekvr" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/736.html" data-id="cmya43ic700buekv9dmd44x8j" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/736.html#comments" class="article-comment-link">评论</a>
       
@@ -297,7 +355,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/725.html" data-id="cmxg0a4l800bvzkv95w4f23rw" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/725.html" data-id="cmya43ic500boekv9fz5db114" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/725.html#comments" class="article-comment-link">评论</a>
       
@@ -357,7 +415,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/724.html" data-id="cmxg0a4l800bpzkv9cfpb5l28" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/724.html" data-id="cmya43ic400blekv9edwka1nt" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/724.html#comments" class="article-comment-link">评论</a>
       
@@ -438,71 +496,12 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/723.html" data-id="cmxg0a4l700bmzkv9c4vn65gv" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/723.html" data-id="cmya43ic200biekv93c4aej1d" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/723.html#comments" class="article-comment-link">评论</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/" rel="tag">环境配置</a></li></ul>
-
-    </footer>
-  
-  </div>
-</article>
-
-
-  
-    <article id="post-711" class="article article-type-post" itemscope itemprop="blogPost">
-
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/711.html">关于错误消息的跳转</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-meta">
-      <a href="/711.html" class="article-date">
-  <time datetime="2008-03-31T23:43:59.000Z" itemprop="datePublished">2008年4月1日</time>
-</a>
-      
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
-  </div>
-
-    </div>
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>下午在做项目的后期测试, 发现错误消息那里会出现一些问题.</p>
-<p>为了能保存用户出错之前输入的数据,错误页使用了javascrtp中的history.go(-1)返回出错的页面. 但今天发现在ie下返回页面显示页面已过期,火狐3.0下要求重新发送请求.</p>
-<p>在网上找了一下,用</p>
-<figure class="highlight isbl"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">session_cache_limiter</span>(<span class="string">&#x27;private&#x27;</span>);</span></span><br></pre></td></tr></table></figure>
-<p>可以解决, 但是究竟为什么还没有看明白, 这个函数没有中文版的讲解.</p>
-<p>大概这么用:</p>
-<figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;nocache&#x27;);  <span class="comment">// 清空表单</span></span><br><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;private&#x27;);   <span class="comment">//不清空表单，只在session生效期间</span></span><br><span class="line"><span class="built_in">session_cache_limiter</span>(&#x27;public&#x27;);   <span class="comment">//不清空表单，如同没使用session一般</span></span><br></pre></td></tr></table></figure>
-<p>不过这样做有一点不妥, 就是原页刷新表单也不会被清空, 验证码在ie下会被缓存.</p>
-<p>还有就是错误跳转那里</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript"><span class="variable language_">window</span>.<span class="property">onload</span> = <span class="built_in">setTimeout</span>(<span class="string">&#x27;history.go(-1)&#x27;</span>,<span class="number">3000</span>);</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>这样写ie下会有一个错误, 没深究, 因为opera不支持onload方法,所以一般用下面这样.</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">jumpto = <span class="keyword">function</span>(<span class="params"></span>)&#123;<span class="built_in">setTimeout</span>(<span class="string">&#x27;history.go(-1)&#x27;</span>,<span class="number">3000</span>);&#125;;</span></span><br><span class="line"><span class="language-javascript"><span class="variable language_">window</span>.<span class="property">onload</span> = jumpto;</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>还好没有什么错误, 只是不标准而已.</p>
-
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/711.html" data-id="cmxg0a4l700bjzkv91qn32rlq" class="article-share-link">分享</a>
-      
-        <a href="https://blog.foolbird.net/711.html#comments" class="article-comment-link">评论</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
 
     </footer>
   
@@ -573,7 +572,7 @@
         
           <li class="category-list-item">
             <a class="category-list-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
-            <span class="category-list-count">41</span>
+            <span class="category-list-count">42</span>
           </li>
         
           <li class="category-list-item">
@@ -605,7 +604,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">内容归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">15</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">23</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">15</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
     </div>
   </div>
 

@@ -175,6 +175,62 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-786" class="article article-type-post" itemscope itemprop="blogPost">
+
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/786.html">保留用户输入的错误数据</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      <a href="/786.html" class="article-date">
+  <time datetime="2008-09-05T17:35:55.000Z" itemprop="datePublished">2008年9月6日</time>
+</a>
+      
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+  </div>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>最近公司项目比较闲， 所以很多时间都在整理代码， 这几天就又有了一个这样的需求， 当用户提交了错误的信息， 提示错误并保留用户输入的数据。</p>
+<p>起初第一个想法就是使用COOKIE, 后来又考虑使用$_SESSION, 其实两者无明显区别，大概流程是这样的， 每个请求的前面都加入下面的逻辑：</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">if</span><span class="params">(有保存的数据)</span></span>&#123;</span><br><span class="line">    <span class="built_in">if</span>(数据是不是本动作产生的)&#123;</span><br><span class="line">        如果是则取得数据</span><br><span class="line">    &#125;</span><br><span class="line">    清空保存的数据</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="title">if</span><span class="params">(是一个POST请求)</span></span>&#123;</span><br><span class="line">    保存用户的请求数据</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<p>这样处理的话消息处理需要中间页跳转，就是说错误提示是一个单独的页面，这样基本可以做到将数据保存到下一个请求。这个方法后来在显示上比较麻烦，就是需要判断有没有取得的数据，有的话输出没有的话不输出， 如果使用模板引擎的话处理起来更加复杂， 于是又提出了另一种解决方案。</p>
+<p>将表单和处理程序放在一起（可能是一个function , MVC中应该是一个action中），这样的话需要显示表单或者处理数据要准备一套结构相同的数据传给页面，然后由本页显示错误消息， 不需要使用COOKIE.</p>
+<figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">function <span class="built_in">actionCreate</span>()&#123;</span><br><span class="line">    <span class="built_in">if</span>(是POST请求)&#123;</span><br><span class="line">        过滤数据</span><br><span class="line">        验证数据并生成错误</span><br><span class="line">        <span class="built_in">if</span>(没有错误)&#123;</span><br><span class="line">            向数据库插入数据</span><br><span class="line">        &#125;else&#123;</span><br><span class="line">            将错误数据提交给显示层</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;else <span class="built_in">if</span>(是GET请求并且必要参数正确)&#123;</span><br><span class="line">        从数据库取得显示数据提交给显示层</span><br><span class="line">    &#125;else&#123;</span><br><span class="line">        返回一个参数错误</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="variable">$this</span>-&gt;<span class="attribute">display</span>(&#x27;create.html&#x27;);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>可以说这个方法是比较完美的， 目前来说没有什么不足之处， 但是有很多细节是需要注意的， 比如form的action要提交给自身并且携带参数， 虽然参数无作用， 但可以用来刷新页面(window.location.href&#x3D;window.location.href)， 显示层刷新页面的功能是必须的， 因为如果是修改操作那么输入错误之后将会保留错误的信息。</p>
+<p>接下来还可以通过控制错误消息的结构识别错误是由哪一个表单项产生的， 如果需要还可以对错误进行自动修改等等。</p>
+
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.foolbird.net/786.html" data-id="cmya43ic900c6ekv907c9fali" class="article-share-link">分享</a>
+      
+        <a href="https://blog.foolbird.net/786.html#comments" class="article-comment-link">评论</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
+
+    </footer>
+  
+  </div>
+</article>
+
+
+  
     <article id="post-781" class="article article-type-post" itemscope itemprop="blogPost">
 
   <div class="article-inner">
@@ -210,14 +266,14 @@
 <p>这说的的确很有道理, 有时候觉得每天的生活就是在工作, 特别是毕业之后, 学习的机会更少了. 我经常和朋友抱怨工作这样那样的不顺利, 这样那样的辛苦, 但后来才发现原来根本不用这样, 工作只是一种赚钱的手段而已.</p>
 <p>对我来说, 工作只能让我有东西吃, 有衣服穿, 有地方住, 除了学习之外工作只是为了赚钱, 再抽象一点说就是在用痛苦交换幸福.</p>
 <p>我想工作可能不能帮助任何人实现他们的梦想, 除非他们的梦想是给别人打工然后回家养活老婆孩子, 工作也不可能代替任何人的生活, 家庭, 感情, 梦想, 这些东西工作永远都不可能替代, 工作只是多数人在为少数人的生活, 家庭和梦想在努力而已.</p>
-<p><a href="/wp-content/uploads/2008/08/calendar.gif"><img loading="lazy" data-full="/wp-content/uploads/2008/08/calendar.gif" src="/wp-content/uploads/2008/08/calendar-155x300.gif" title="calendar"></a></p>
+<p><a href="/wp-content/uploads/2008/08/calendar.gif"><img data-full="/wp-content/uploads/2008/08/calendar.gif" loading="lazy" src="/wp-content/uploads/2008/08/calendar-155x300.gif" title="calendar"></a></p>
 <p>昨天用Open Office做了这样一个表格, 然后恍然大悟, 工作之外, 做回我自己, 梦想就在眼前.</p>
 
         
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/781.html" data-id="cmxg0a4l900cazkv9efcj9hp3" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/781.html" data-id="cmya43ic800c0ekv91ugc5fw9" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/781.html#comments" class="article-comment-link">评论</a>
       
@@ -286,7 +342,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/771.html" data-id="cmxg0a4l900cdzkv9cjoj335q" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/771.html" data-id="cmya43ica00c9ekv9byoagd74" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/771.html#comments" class="article-comment-link">评论</a>
       
@@ -326,7 +382,7 @@
     <div class="article-entry" itemprop="articleBody">
       
         <p>刚刚在玩Google Earth, 在美国逛了一大圈之后又在国内逛, 逛到北京就想起来看看长城什么样子, 从小到大, 我都没出过吉林省. 在北京附近找了好一阵子, 大概20分钟, 才差不多确定长城的位置. 但基本上什么也看不到, 我一直对在太空能看到长城的说法深信不疑, 没想到, 放到最大都看不到.</p>
-<p><a href="/wp-content/uploads/2008/05/greatwall.jpg"><img loading="lazy" data-full="/wp-content/uploads/2008/05/greatwall.jpg" src="/wp-content/uploads/2008/05/greatwall-300x226.jpg" alt="where is the great wall" title="greatwall"></a></p>
+<p><a href="/wp-content/uploads/2008/05/greatwall.jpg"><img data-full="/wp-content/uploads/2008/05/greatwall.jpg" loading="lazy" src="/wp-content/uploads/2008/05/greatwall-300x226.jpg" alt="where is the great wall" title="greatwall"></a></p>
 <p>谁在上面这个图上看到长城了记得告诉我.</p>
 <p>像我这样的好孩子在小的时候就听老师讲在太空能看见的唯一建筑就是长城, 而且不只是老师讲, 教科书上也是这么说的, 真太失望了. 只有google一下, 发现原来这个问题在几年前引发过大规模的讨论.</p>
 <blockquote>
@@ -348,7 +404,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/747.html" data-id="cmxg0a4l900c4zkv91cwahulx" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/747.html" data-id="cmya43ic800c3ekv92ng47v8t" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/747.html#comments" class="article-comment-link">评论</a>
       
@@ -402,70 +458,12 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/744.html" data-id="cmxg0a4l800c1zkv9h62r15ic" class="article-share-link">分享</a>
+      <a data-url="https://blog.foolbird.net/744.html" data-id="cmya43ic700bxekv9eumf977h" class="article-share-link">分享</a>
       
         <a href="https://blog.foolbird.net/744.html#comments" class="article-comment-link">评论</a>
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/PHP/" rel="tag">PHP</a></li></ul>
-
-    </footer>
-  
-  </div>
-</article>
-
-
-  
-    <article id="post-738" class="article article-type-post" itemscope itemprop="blogPost">
-
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/738.html">Sablog-X 1.6 =&gt; Wordpress 2.2.3 转换程序 - 080422 测试版</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="article-meta">
-      <a href="/738.html" class="article-date">
-  <time datetime="2008-04-23T22:47:23.000Z" itemprop="datePublished">2008年4月24日</time>
-</a>
-      
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
-  </div>
-
-    </div>
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>这个转换程序终于算是完成了, 不过我只简单测试了一下, 欢迎各位网友进行测试.</p>
-<p>我不建议菜鸟进行这个测试, 因为比较危险, 我当初转了2天, 试了不知道多少次才转过来, 虽然这个是全自动的, 但我也不敢保障, 如果有很需要转换而且觉得不把握的, 可以留言或者发email免费咨询, 如果觉得自己做不了的但很需要转的, 我可以提供收费援助.</p>
-<p><strong><em><span style="color: #ff0000;">注意: 使用前一定要备份! 一定 !!! 否则后果自负 !!!!!</span></em></strong></p>
-<p><strong>__ 使用说明 __</strong><br>准备事项:<br>1)备份要转换的sablog-x数据表及附件<br>2)准备一个本地php+mysql环境, 推荐<a href="http://www.apachefriends.org/zh_cn/xampp.html">xampp
-</a>3)创建程序目录结构如下<br>sa-wp&#x2F;<br>sa-wp&#x2F;sa&#x2F;<br>sa-wp&#x2F;wp&#x2F;<br>4)分别在sa&#x2F;和wp&#x2F;下安装sablog-x 1.6和wordpress 2.2.3, 要转换其他版本的请对比一下版本之间数据库有没有改动, 没有才可以进行转换, 然后再升级wordpress就可以, 如果数据库结构不同, 那不好意思了. 注意sablog-x的表名前缀要和要转换的设置相同,sa和wp的表要放在同一数据库下.<br>5)将备份导入sablog-x, 将附件附件放到sablog-x内<br>6)将转换程序放在sa-wp&#x2F;目录下</p>
-<p>配置参数:<br>修改转换程序的设置,修改如下内容:</p>
-<p>$s[‘hostname’] &#x3D; ‘localhost’;    # 数据库地址<br>$s[‘username’] &#x3D; ‘root’;    # 数据库帐号<br>$s[‘password’] &#x3D; ‘’;        # 数据库密码<br>$s[‘dbname’]   &#x3D; ‘s-w’;        # 数据库名<br>$s[‘sa_pre’]   &#x3D; ‘sablog_’;    # sablog-x表名前缀<br>$s[‘wp_pre’]   &#x3D; ‘wp_’;        # wordpress表名前缀<br>$s[‘sa_dir’]   &#x3D; ‘sa&#x2F;‘;        # sablog-x安装目录<br>$s[‘wp_dir’]   &#x3D; ‘wp&#x2F;‘;        # wordpress安装目录<br>$s[‘wp_url’]   &#x3D; ‘<a href="http://www.foolbird.net/">http://www.foolbird.net/</a>‘;    # 网站访问地址, 注意后面加&#x2F;</p>
-<p>运行转换程序…</p>
-<p>收尾工作:</p>
-<p>1)进入wordpress后台, 或者使用phpmyadmin导出数据表内容<br>2)将空间上的sablog-x彻底删除. 全新安装wordpress 2.2.3, 将wp-content&#x2F;uploads上传到服务器的wp-content下, 然后清空数据库, 导入刚刚导出的数据.</p>
-<p>转换程序:</p>
-<p><a href="/wp-content/uploads/2008/04/sa-wp_080422.7z">sa-wp_080422</a></p>
-
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://blog.foolbird.net/738.html" data-id="cmxg0a4l800byzkv9f0p387iv" class="article-share-link">分享</a>
-      
-        <a href="https://blog.foolbird.net/738.html#comments" class="article-comment-link">评论</a>
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Sablog/" rel="tag">Sablog</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/WordPress/" rel="tag">WordPress</a></li></ul>
 
     </footer>
   
@@ -536,7 +534,7 @@
         
           <li class="category-list-item">
             <a class="category-list-link" href="/categories/%E6%95%85%E4%BA%8B/">故事</a>
-            <span class="category-list-count">41</span>
+            <span class="category-list-count">42</span>
           </li>
         
           <li class="category-list-item">
@@ -568,7 +566,7 @@
   <div class="widget-wrap">
     <h3 class="widget-title">内容归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">15</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026年</a><span class="archive-list-count">23</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/">2025年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/">2020年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/">2018年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2017/">2017年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2016/">2016年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2015/">2015年</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2014/">2014年</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2013/">2013年</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2012/">2012年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2011/">2011年</a><span class="archive-list-count">22</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2010/">2010年</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2009/">2009年</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2008/">2008年</a><span class="archive-list-count">15</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2007/">2007年</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2006/">2006年</a><span class="archive-list-count">4</span></li></ul>
     </div>
   </div>
 
